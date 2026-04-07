@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from '../components/TopBar'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-
 const features = [
   'Improves employee recruitment, retention and productivity',
   'Drives company values into action',
@@ -237,7 +238,7 @@ export default function SA8000Certification() {
                   </div>
                   <span className="text-white/70 text-sm group-hover:text-eurogold-400 transition-colors">info@eurocert.in</span>
                 </a>
-                <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
                   Contact Us <i className="fas fa-arrow-right text-[9px]"></i>
                 </Link>
               </div>
@@ -259,7 +260,7 @@ export default function SA8000Certification() {
             <h3 className="heading-font text-xl font-bold text-slate-900 mb-6">Related Posts</h3>
             <div className="grid sm:grid-cols-3 gap-5 mb-10">
               {relatedPosts.map((post, i) => (
-                <Link key={i} to={post.href} className="rounded-xl border border-slate-100 bg-slate-50/50 hover:border-euro-200 hover:shadow-lg transition-all duration-300 group block overflow-hidden">
+                <Link key={i} href={post.href} className="rounded-xl border border-slate-100 bg-slate-50/50 hover:border-euro-200 hover:shadow-lg transition-all duration-300 group block overflow-hidden">
                   <div className="h-32 overflow-hidden">
                     <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                   </div>
@@ -276,7 +277,7 @@ export default function SA8000Certification() {
               <div className="text-slate-300 text-xs heading-font uppercase tracking-wider">
                 <i className="fas fa-arrow-left text-xs mr-2"></i> No Previous Post
               </div>
-              <Link to="/post/sedex-self-assessment" className="flex items-center gap-2 text-slate-400 hover:text-euro-600 transition-colors group text-right">
+              <Link href="/post/sedex-self-assessment" className="flex items-center gap-2 text-slate-400 hover:text-euro-600 transition-colors group text-right">
                 <div>
                   <span className="heading-font text-[10px] font-bold uppercase tracking-wider block">Next Post</span>
                   <span className="text-xs text-slate-500">Role of Self Assessment Questionnaire in Sedex Audit</span>

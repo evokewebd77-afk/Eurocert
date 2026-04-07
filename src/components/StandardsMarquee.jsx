@@ -1,3 +1,5 @@
+'use client'
+
 const allLogos = [
   'image copy -1.png',
   'image copy 0.png',
@@ -75,7 +77,7 @@ function MarqueeRow({ logos, direction = 'left', duration = 35 }) {
 
 export default function StandardsMarquee() {
   return (
-    <section className="relative overflow-hidden">
+    <section id="certifications-standards" className="relative overflow-hidden">
       <div className="absolute inset-0 bg-[#030a16]"></div>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(212,168,67,0.06)_0%,transparent_60%)]"></div>
 

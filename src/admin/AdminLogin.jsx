@@ -1,6 +1,8 @@
+'use client'
+
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation'
 
 export default function AdminLogin() {
   const [email, setEmail] = useState('');
@@ -10,7 +12,7 @@ export default function AdminLogin() {
   const [resetMode, setResetMode] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const { login, resetPassword } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   async function handleLogin(e) {
     e.preventDefault();
@@ -18,7 +20,7 @@ export default function AdminLogin() {
     setLoading(true);
     try {
       await login(email, password);
-      navigate('/admin/dashboard');
+      router.push('/admin/dashboard');
     } catch (err) {
       setError('Invalid email or password. Please try again.');
     }

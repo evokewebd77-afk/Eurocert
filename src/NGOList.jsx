@@ -1,8 +1,9 @@
+'use client'
+
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const ngoData = [
   {
     sn: 1,

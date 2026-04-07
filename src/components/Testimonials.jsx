@@ -1,29 +1,33 @@
+'use client'
+
 const testimonials = [
   {
-    quote: 'Eurocert Asia helped us achieve CE certification smoothly and professionally. Their team guided us through every step with clarity and expertise.',
+    quote: 'Eurocert Asia helped us achieve CE certification smoothly and professionally. Their team guided us through every step with clarity and expertise. We highly recommend them for any manufacturer looking to enter European markets.',
     name: 'Manufacturing Client',
     role: 'CE Marking — Machinery Division',
     location: 'India',
     rating: 5,
   },
   {
-    quote: 'The SEDEX/SMETA audit process was transparent and efficient. Eurocert\'s auditors were knowledgeable and helped us strengthen our social compliance framework.',
+    quote: 'The SEDEX/SMETA audit process was transparent and efficient. Eurocert\'s auditors were knowledgeable and helped us strengthen our social compliance framework. A trusted partner for ethical supply chain verification.',
     name: 'Apparel Exporter',
     role: 'Social Compliance — SMETA Audit',
     location: 'Bangladesh',
+    rating: 5,
   },
   {
-    quote: 'We received our FSSC 22000 certification ahead of schedule. The support from Eurocert Asia was outstanding from gap analysis to final certification.',
+    quote: 'We received our FSSC 22000 certification ahead of schedule. The support from Eurocert Asia was outstanding from gap analysis to final certification. Professional, responsive, and thorough.',
     name: 'Food Processing Company',
     role: 'Food Safety — FSSC 22000',
     location: 'India',
     rating: 5,
   },
   {
-    quote: 'Their ISO 45001 certification process was seamless. Eurocert\'s team understood our industry challenges and provided practical recommendations.',
+    quote: 'Their ISO 45001 certification process was seamless. Eurocert\'s team understood our industry challenges and provided practical recommendations. We are now better positioned for global tenders and client trust.',
     name: 'Construction Firm',
     role: 'ISO Management Systems',
     location: 'Europe',
+    rating: 5,
   },
 ]
 
@@ -60,7 +64,7 @@ export default function Testimonials() {
             Client Trust
           </h4>
           <h2 className="heading-font text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">
-            What Our Clients <span className="text-eurogold-400">Say</span>
+            What Our <span className="text-eurogold-400">Clients</span> <span className="text-eurogold-400">Say</span>
           </h2>
           <p className="text-white/50 text-sm mt-3 max-w-xl mx-auto leading-relaxed">
             Trusted by manufacturers, exporters, and service providers across the globe.

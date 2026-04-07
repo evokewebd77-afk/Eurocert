@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
@@ -104,8 +106,8 @@ export default function CTPATLogin() {
                 </button>
 
                 <div className="flex items-center justify-between pt-2">
-                  <Link to="/ctpat-forgot-password" className="text-euro-600 text-xs font-semibold hover:text-euro-700 transition">Forgot Password</Link>
-                  <Link to="/ctpat-register" className="text-eurogold-600 text-xs font-semibold hover:text-eurogold-700 transition">Register</Link>
+                  <Link href="/ctpat-forgot-password" className="text-euro-600 text-xs font-semibold hover:text-euro-700 transition">Forgot Password</Link>
+                  <Link href="/ctpat-register" className="text-eurogold-600 text-xs font-semibold hover:text-eurogold-700 transition">Register</Link>
                 </div>
               </form>
             </div>
@@ -126,7 +128,7 @@ export default function CTPATLogin() {
                     Register to access audit reports, manage your supply chain compliance, and connect with certified manufacturers on the platform.
                   </p>
                   <Link
-                    to="/ctpat-register"
+                    href="/ctpat-register"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-euro-600 text-white text-xs font-bold uppercase tracking-widest hover:bg-euro-700 transition-all duration-300 shadow-md hover:shadow-lg"
                   >
                     Register Now
@@ -150,7 +152,7 @@ export default function CTPATLogin() {
                     Register to showcase your CTPAT compliance, share ISO 28000 audit results, and connect with global buyers seeking certified supply chain partners.
                   </p>
                   <Link
-                    to="/ctpat-register"
+                    href="/ctpat-register"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#030a16] text-eurogold-400 text-xs font-bold uppercase tracking-widest hover:bg-slate-800 transition-all duration-300 shadow-md hover:shadow-lg border border-eurogold-400/20"
                   >
                     Register Now

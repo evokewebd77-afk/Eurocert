@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from '../components/TopBar'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-
 const securityControls = [
   { icon: 'fa-shield-alt', title: 'Security Procedures and Controls', desc: 'Comprehensive security procedures governing all aspects of manufacturing and shipping operations.' },
   { icon: 'fa-truck', title: 'Container and Trailer Security', desc: 'Rigorous inspection and sealing protocols for all containers and trailers to prevent unauthorized access.' },
@@ -119,7 +120,7 @@ export default function CTPATSecurityCriteria() {
             <h3 className="heading-font text-xl font-bold text-slate-900 mb-6">Related Posts</h3>
             <div className="grid sm:grid-cols-3 gap-5 mb-10">
               {relatedPosts.map((post, i) => (
-                <Link key={i} to={post.href} className="rounded-xl border border-slate-100 bg-slate-50/50 hover:border-euro-200 hover:shadow-lg transition-all duration-300 group block overflow-hidden">
+                <Link key={i} href={post.href} className="rounded-xl border border-slate-100 bg-slate-50/50 hover:border-euro-200 hover:shadow-lg transition-all duration-300 group block overflow-hidden">
                   <div className="h-32 overflow-hidden">
                     <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                   </div>
@@ -133,14 +134,14 @@ export default function CTPATSecurityCriteria() {
 
             {/* Post Navigation */}
             <div className="pt-8 border-t border-slate-100 flex items-center justify-between">
-              <Link to="/post/ctpat-compliance-vs-validation" className="flex items-center gap-2 text-slate-400 hover:text-euro-600 transition-colors group">
+              <Link href="/post/ctpat-compliance-vs-validation" className="flex items-center gap-2 text-slate-400 hover:text-euro-600 transition-colors group">
                 <i className="fas fa-arrow-left text-xs group-hover:-translate-x-1 transition-transform"></i>
                 <div>
                   <span className="heading-font text-[10px] font-bold uppercase tracking-wider block">Previous Post</span>
                   <span className="text-xs text-slate-500">C-TPAT Compliance vs C-TPAT Validation</span>
                 </div>
               </Link>
-              <Link to="/post/slcp-certification" className="flex items-center gap-2 text-slate-400 hover:text-euro-600 transition-colors group text-right">
+              <Link href="/post/slcp-certification" className="flex items-center gap-2 text-slate-400 hover:text-euro-600 transition-colors group text-right">
                 <div>
                   <span className="heading-font text-[10px] font-bold uppercase tracking-wider block">Next Post</span>
                   <span className="text-xs text-slate-500">SLCP Certification | SLCP | Eurocert Asia</span>

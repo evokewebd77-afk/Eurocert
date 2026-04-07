@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const employeeObligations = [
   {
     icon: 'fa-ban',
@@ -280,7 +281,7 @@ export default function QualityPolicy() {
                   Download PDF
                 </a>
                 <Link
-                  to="/contact"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/20 rounded-full px-8 py-3.5 hover:border-eurogold-400/50 hover:text-eurogold-400 transition-all"
                 >
               Contact Us <i className="fas fa-arrow-right text-[9px]"></i>

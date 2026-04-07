@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+'use client'
+
+import Link from 'next/link'
 
 export default function Hero() {
   return (
@@ -16,7 +18,7 @@ export default function Hero() {
           EUROCERT
         </h1>
         <h3 className="heading-font text-white text-base md:text-xl lg:text-2xl mb-1 tracking-[0.3em] uppercase">
-          The Future of Inspection
+          The Future of Compliance Inspection
         </h3>
         <div className="divider-line"></div>
         <p className="text-white/80 text-xs md:text-lg font-light mb-8 max-w-3xl mx-auto leading-relaxed px-4">
@@ -24,10 +26,10 @@ export default function Hero() {
           standards with trusted audits and internationally recognised certifications.
         </p>
         <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-          <Link to="/contact" className="btn-portal heading-font text-sm">Get Certified</Link>
-          <Link to="/about" className="heading-font text-xs tracking-[0.2em] border-b border-white/30 hover:border-eurogold-400 py-2 transition text-white/90">
-            View Accreditations <i className="fas fa-arrow-right ml-2 text-[10px]"></i>
-          </Link>
+          <Link href="/contact" className="btn-portal heading-font text-sm">Get Certified</Link>
+          <a href="#certifications-standards" className="btn-portal heading-font text-sm inline-flex items-center gap-2">
+            View Accreditations <i className="fas fa-arrow-right text-[10px]"></i>
+          </a>
         </div>
       </div>
     </section>

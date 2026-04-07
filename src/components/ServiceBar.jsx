@@ -1,3 +1,5 @@
+'use client'
+
 const services = [
   { icon: 'fa-seedling', label: 'Food & Agri' },
   { icon: 'fa-users', label: 'Social' },

@@ -1,22 +1,23 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const principles = [
-  { num: '01', icon: 'fa-gavel', title: 'Adherence to Legal Requirements', desc: 'Adherence to Legal Requirements and Workplace Regulations' },
-  { num: '02', icon: 'fa-lock-open', title: 'Elimination of Forced Labor', desc: 'Elimination of Forced Labor' },
-  { num: '03', icon: 'fa-child', title: 'Prevention of Child Labor', desc: 'Prevention of Child Labor' },
-  { num: '04', icon: 'fa-hand-paper', title: 'Prevention of Harassment', desc: 'Prevention of Harassment and Abuse' },
-  { num: '05', icon: 'fa-coins', title: 'Fair Compensation', desc: 'Fair Compensation and Benefits' },
-  { num: '06', icon: 'fa-clock', title: 'Reasonable Working Hours', desc: 'Reasonable Working Hours' },
-  { num: '07', icon: 'fa-ban', title: 'Eradication of Discrimination', desc: 'Eradication of Discrimination' },
-  { num: '08', icon: 'fa-hard-hat', title: 'Health and Safety', desc: 'Ensuring Health and Safety' },
-  { num: '09', icon: 'fa-users', title: 'Freedom of Association', desc: 'Upholding Freedom of Association and Collective Bargaining' },
-  { num: '10', icon: 'fa-leaf', title: 'Environmental Responsibility', desc: 'Environmental Responsibility' },
-  { num: '11', icon: 'fa-box', title: 'Customs Compliance', desc: 'Compliance with Customs Regulations' },
-  { num: '12', icon: 'fa-shield-alt', title: 'Ensuring Security', desc: 'Ensuring Security' }
+  { num: '01', icon: 'fa-gavel', title: 'Compliance with Laws and Workplace Regulations' },
+  { num: '02', icon: 'fa-lock-open', title: 'Prohibition of Forced Labor' },
+  { num: '03', icon: 'fa-child', title: 'Prohibition of Child Labor' },
+  { num: '04', icon: 'fa-hand-paper', title: 'Prohibition of Harassment and Abuse' },
+  { num: '05', icon: 'fa-coins', title: 'Compensation and Benefits' },
+  { num: '06', icon: 'fa-clock', title: 'Hours of Work' },
+  { num: '07', icon: 'fa-ban', title: 'Prohibition of Discrimination' },
+  { num: '08', icon: 'fa-hard-hat', title: 'Health and Safety' },
+  { num: '09', icon: 'fa-users', title: 'Freedom of Association and Collective Bargaining' },
+  { num: '10', icon: 'fa-leaf', title: 'Environment' },
+  { num: '11', icon: 'fa-box', title: 'Customs Compliance' },
+  { num: '12', icon: 'fa-shield-alt', title: 'Security' }
 ]
 
 const advantages = [
@@ -99,26 +100,25 @@ export default function WRAP() {
         </div>
       </section>
 
-      {/* 12 Principles - Soft BG */}
+      {/* WRAP's 12 Principles - Soft BG */}
       <section className="py-14 lg:py-18 bg-[#f8fafc]">
         <div className="container mx-auto px-6">
           <div className="text-center mb-10">
             <h4 className="heading-font text-[11px] text-euro-600 tracking-[0.5em] uppercase mb-2 font-bold">Core Framework</h4>
             <h2 className="heading-font text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-              The <span className="text-euro-600">12 Principles</span>
+              WRAP's <span className="text-euro-600">12 Principles</span>
             </h2>
             <p className="text-slate-400 text-sm mt-3 max-w-2xl mx-auto leading-relaxed">Your active participation in the certification process is crucial, and it is imperative to uphold robust management systems to consistently meet compliance requirements.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
             {principles.map((p, i) => (
               <div key={i} className="p-6 bg-white rounded-2xl border border-slate-100 hover:border-euro-200 hover:shadow-lg transition-all duration-300 group relative overflow-hidden">
-                <span className="absolute -top-1 -right-1 heading-font text-4xl font-bold text-euro-50 group-hover:text-euro-100 transition">{p.num}</span>
+                <span className="absolute top-4 right-4 heading-font text-3xl font-bold text-slate-100 group-hover:text-euro-50 transition">{p.num}</span>
                 <div className="relative z-10">
                   <div className="w-11 h-11 rounded-xl bg-euro-50 flex items-center justify-center text-euro-600 mb-4 group-hover:bg-euro-600 group-hover:text-white transition-all duration-300">
                     <i className={`fas ${p.icon} text-base`}></i>
                   </div>
-                  <h4 className="heading-font text-[11px] font-bold uppercase tracking-widest text-slate-900 mb-2">{p.title}</h4>
-                  <p className="text-slate-400 text-sm leading-relaxed">{p.desc}</p>
+                  <h4 className="heading-font text-[11px] font-bold uppercase tracking-widest text-slate-900">{p.title}</h4>
                 </div>
               </div>
             ))}
@@ -262,7 +262,7 @@ export default function WRAP() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {related.map((s, i) => (
-              <Link key={i} to={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
+              <Link key={i} href={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${s.image}')` }} />
                 <div className="absolute inset-0 bg-linear-to-t from-[#030a16]/80 via-[#030a16]/20 to-transparent"></div>
                 <div className="absolute bottom-5 left-5 right-5 z-20">
@@ -286,7 +286,7 @@ export default function WRAP() {
               <h2 className="heading-font text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">Start Your WRAP Journey</h2>
               <p className="text-white/45 mb-6 max-w-lg mx-auto text-sm leading-relaxed">Our WRAP certification experts are ready to guide your facility toward ethical and responsible manufacturing compliance.</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
                   Get Started <i className="fas fa-arrow-right text-[9px]"></i>
                 </Link>
                 <a href="tel:+917009007527" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/15 rounded-full px-8 py-3.5 hover:bg-white/5 transition-all">

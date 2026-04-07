@@ -6,18 +6,18 @@
 
 | Item | Detail |
 |------|--------|
-| **Framework** | React 19 + Vite 7 |
+| **Framework** | Next.js 15 + React 19 |
 | **Styling** | Tailwind CSS 4 |
-| **Routing** | React Router v7 |
+| **Routing** | Next.js App Router |
 | **Backend** | Firebase (Auth + Firestore) |
 | **Maps** | React Leaflet |
-| **Build Output** | Static files (`dist/` folder) |
+| **Build Output** | Next.js optimized build |
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React 19, Tailwind CSS 4, Vite 7
+- **Frontend:** Next.js 15, React 19, Tailwind CSS 4
 - **Authentication:** Firebase Authentication (Email/Password)
 - **Database:** Firebase Cloud Firestore (NoSQL)
 - **Hosting Options:** Netlify, Vercel, Firebase Hosting, or any static file server (Nginx, Apache)
@@ -69,12 +69,12 @@ Firebase config is located in `src/firebase.js`. The current project uses:
 npm run build
 ```
 
-This generates a `dist/` folder with static HTML/CSS/JS files.
+This generates an optimized Next.js build.
 
 ### Preview Locally
 
 ```bash
-npm run preview
+npm run start
 ```
 
 ### Development Server
@@ -93,11 +93,8 @@ npm run dev
 2. Connect the repo to Netlify
 3. Build settings:
    - **Build command:** `npm run build`
-   - **Publish directory:** `dist`
-4. Add a `_redirects` file in `public/` folder (already present):
-   ```
-   /*    /index.html   200
-   ```
+   - **Publish directory:** (leave blank - handled by @netlify/plugin-nextjs)
+4. The `netlify.toml` file is already configured with the Next.js plugin.
 
 ### Option B: Vercel
 

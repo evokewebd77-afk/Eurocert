@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from '../components/TopBar'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-
 const fields = [
   { icon: 'fa-leaf', name: 'Environmental Management', standards: 'ISO 14001' },
   { icon: 'fa-shield-alt', name: 'Information Security Management', standards: 'ISO 27001, ISO 20000' },
@@ -211,7 +212,7 @@ export default function BecomeAssociate() {
               <h3 className="heading-font text-xl font-bold text-white mb-6">Related Posts</h3>
               <div className="grid sm:grid-cols-3 gap-5 mb-10">
                 {relatedPosts.map((post, i) => (
-                  <Link key={i} to={post.href} className="rounded-xl border border-white/5 bg-white/2 hover:border-eurogold-400/20 transition-all duration-300 group block overflow-hidden">
+                  <Link key={i} href={post.href} className="rounded-xl border border-white/5 bg-white/2 hover:border-eurogold-400/20 transition-all duration-300 group block overflow-hidden">
                     <div className="h-32 overflow-hidden">
                       <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                     </div>
@@ -225,14 +226,14 @@ export default function BecomeAssociate() {
 
               {/* Post Navigation */}
               <div className="pt-8 border-t border-white/5 flex items-center justify-between">
-                <Link to="/post/benefits-associate" className="flex items-center gap-2 text-white/40 hover:text-eurogold-400 transition-colors group">
+                <Link href="/post/benefits-associate" className="flex items-center gap-2 text-white/40 hover:text-eurogold-400 transition-colors group">
                   <i className="fas fa-arrow-left text-xs group-hover:-translate-x-1 transition-transform"></i>
                   <div>
                     <span className="heading-font text-[10px] font-bold uppercase tracking-wider block">Previous Post</span>
                     <span className="text-xs text-white/30">Benefits of becoming our Associate</span>
                   </div>
                 </Link>
-                <Link to="/post/sa-8000-certification" className="flex items-center gap-2 text-white/40 hover:text-eurogold-400 transition-colors group text-right">
+                <Link href="/post/sa-8000-certification" className="flex items-center gap-2 text-white/40 hover:text-eurogold-400 transition-colors group text-right">
                   <div>
                     <span className="heading-font text-[10px] font-bold uppercase tracking-wider block">Next Post</span>
                     <span className="text-xs text-white/30">SA 8000 Certification</span>

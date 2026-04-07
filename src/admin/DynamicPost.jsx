@@ -1,8 +1,11 @@
-import { useParams, Link } from 'react-router-dom';
+'use client'
+
+import Link from 'next/link'
+import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react';
 import TopBar from '../components/TopBar';
 import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import Footer from '../components/Footer'
 import { getPostBySlug } from '../hooks/usePosts';
 
 function formatDate(dateStr) {
@@ -52,7 +55,7 @@ export default function DynamicPost() {
             <h1 className="heading-font text-6xl font-bold text-white mb-4">404</h1>
             <p className="text-white/50 mb-8">Post not found</p>
             <Link
-              to="/"
+              href="/"
               className="px-8 py-3 rounded-xl bg-eurogold-400 text-[#030a16] heading-font text-[11px] font-bold uppercase tracking-widest hover:bg-eurogold-300 transition"
             >
               Go Home
@@ -158,7 +161,7 @@ export default function DynamicPost() {
 
             <div className="mt-16 pt-8 border-t border-slate-100">
               <Link
-                to="/"
+                href="/"
                 className="inline-flex items-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-euro-600 hover:text-euro-800 transition"
               >
                 <i className="fas fa-arrow-left text-[9px]"></i>

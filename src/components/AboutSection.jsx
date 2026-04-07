@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+'use client'
+
+import Link from 'next/link'
 
 const highlights = [
   'Social accountability audits (SA 8000, SEDEX/SMETA)',
@@ -36,8 +38,7 @@ export default function AboutSection() {
             </h2>
 
             <p className="text-white/60 text-base md:text-lg leading-relaxed mb-6">
-              Eurocert Inspection Services Pvt. Ltd., affiliated with Eurocert SA (established
-              1998), is a leading independent third-party certification and inspection body.
+              Eurocert Asia is affiliated with Eurocert SA, Athens, Greece, which is a leading global independent third-party inspection, audit and certification body.
             </p>
 
             {/* Highlights */}
@@ -55,6 +56,14 @@ export default function AboutSection() {
                   </p>
                 </div>
               ))}
+              <div className="flex items-start gap-4 group">
+                <div className="w-8 h-8 rounded-lg bg-eurogold-400/10 flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-eurogold-400/20 transition">
+                  <i className="fas fa-check text-eurogold-400 text-[10px]"></i>
+                </div>
+                <p className="text-white/70 text-sm leading-relaxed group-hover:text-white/90 transition">
+                  and many more....
+                </p>
+              </div>
             </div>
 
             {/* Auditor note */}
@@ -73,7 +82,7 @@ export default function AboutSection() {
             </div>
 
             <Link
-              to="/about"
+              href="/about"
               className="inline-flex items-center gap-3 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-eurogold-400 border border-eurogold-400/30 rounded-full px-8 py-4 hover:bg-eurogold-400/10 transition-all group"
             >
               Learn More

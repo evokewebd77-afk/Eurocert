@@ -1,9 +1,12 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import { addContact } from './hooks/useContacts'
+import { sendToSheet } from './utils/sendToSheet'
 
 const overviewChanges = [
   'Food chain categories realigned to align with updated guidelines of ISO 22003-1:2022',
@@ -71,7 +74,16 @@ export default function FSSCV6Transition() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    await addContact({ name: formData.name, email: formData.email, phone: formData.phone, service: 'FSSC V6 Transition', message: formData.message, source: 'FSSC V6 Transition' })
+    const payload = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      service: 'FSSC V6 Transition',
+      message: formData.message,
+      source: 'FSSC V6 Transition',
+    }
+    await addContact(payload)
+    await sendToSheet('FSSCV6Transition', payload)
     setSubmitted(true)
     setTimeout(() => setSubmitted(false), 4000)
     setFormData({ name: '', phone: '', email: '', message: '' })
@@ -324,8 +336,8 @@ export default function FSSCV6Transition() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-3">Your Message <span className="text-slate-300">(optional)</span></label>
-                      <textarea name="message" rows="4" value={formData.message} onChange={handleChange} className="form-input" placeholder="Any specific questions or requirements..."></textarea>
+                      <label className="block text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-3">Your Message <span className="text-red-400">*</span></label>
+                      <textarea name="message" rows="4" required value={formData.message} onChange={handleChange} className="form-input" placeholder="Any specific questions or requirements..."></textarea>
                     </div>
 
                     <button type="submit" className="w-full md:w-auto px-12 py-4 bg-euro-600 text-white heading-font text-xs font-bold rounded-2xl hover:bg-euro-700 transition shadow-2xl uppercase tracking-widest flex items-center justify-center gap-2">

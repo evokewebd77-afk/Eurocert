@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 
 const coreServices = [
   {
@@ -28,7 +30,7 @@ const coreServices = [
   {
     icon: 'fa-utensils',
     title: 'Food Safety Certifications',
-    description: 'Comprehensive food safety certifications including FSSC 22000, HACCP, GLOBALGAP, IFS, ISO 22000, and BRC.',
+    description: 'Comprehensive food safety certifications including FSSC 22000, HACCP, GLOBALGAP, IFS, ISO 22000, and BRCGS.',
     link: '/food-certification',
     color: 'emerald',
     image: '/ad4.jpg',
@@ -152,7 +154,7 @@ export default function CoreServices() {
                   </p>
 
                   <Link
-                    to={service.link}
+                    href={service.link}
                     className="inline-flex items-center gap-2 self-start heading-font text-[10px] font-bold uppercase tracking-[0.2em] text-white px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_10px_20px_rgba(212,168,67,0.3)] group/btn"
                     style={{ background: 'linear-gradient(90deg, #D4A843 0%, #0a2463 100%)' }}
                   >

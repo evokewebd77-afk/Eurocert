@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 export default function CTPATForgotPassword() {
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
@@ -97,7 +98,7 @@ export default function CTPATForgotPassword() {
               <div className="text-center pt-6 mt-6 border-t border-slate-100">
                 <p className="text-slate-400 text-sm">
                   Remember your password?{' '}
-                  <Link to="/ctpat-login" className="text-euro-600 font-semibold hover:text-euro-700 transition">
+                  <Link href="/ctpat-login" className="text-euro-600 font-semibold hover:text-euro-700 transition">
                     Sign In
                   </Link>
                 </p>

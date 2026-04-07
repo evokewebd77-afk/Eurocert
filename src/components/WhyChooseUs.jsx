@@ -1,3 +1,5 @@
+'use client'
+
 const reasons = [
   {
     icon: 'fa-balance-scale',

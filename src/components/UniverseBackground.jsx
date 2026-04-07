@@ -1,3 +1,5 @@
+'use client'
+
 export default function UniverseBackground() {
   return (
     <div className="fixed inset-0 -z-20">

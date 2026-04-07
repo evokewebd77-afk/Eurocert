@@ -1,9 +1,12 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useState, useMemo } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import { addContact } from './hooks/useContacts'
+import { sendToSheet } from './utils/sendToSheet'
 
 const catalogueData = [
   {
@@ -115,7 +118,17 @@ export default function ProductCatalogue() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    await addContact({ name: formData.name, email: formData.email, phone: formData.phone, service: 'Product Catalogue Request', message: formData.message || `Company: ${formData.company}`, source: 'Product Catalogue' })
+    const payload = {
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      company: formData.company,
+      service: quoteService || 'Product Catalogue Request',
+      message: formData.message.trim(),
+      source: 'Product Catalogue',
+    }
+    await addContact(payload)
+    await sendToSheet('ProductCatalogue', payload)
     setSubmitted(true)
   }
 
@@ -249,7 +262,7 @@ export default function ProductCatalogue() {
           <div className="max-w-2xl mx-auto">
             <h2 className="heading-font text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">Need a <span className="text-euro-600">Custom Solution?</span></h2>
             <p className="text-slate-400 text-sm leading-relaxed mb-8 max-w-lg mx-auto">Contact us for tailored certification packages suited to your industry and requirements.</p>
-            <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
+            <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
               Contact Us <i className="fas fa-arrow-right text-[9px]"></i>
             </Link>
           </div>
@@ -320,13 +333,15 @@ export default function ProductCatalogue() {
                     />
                   </div>
                   <div>
-                    <label className="heading-font text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1.5 block">Message</label>
+                    <label className="heading-font text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1.5 block">Message <span className="text-red-500">*</span></label>
                     <textarea
                       rows={3}
+                      required
+                      minLength={10}
                       value={formData.message}
                       onChange={e => setFormData({ ...formData, message: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:border-euro-600 focus:ring-2 focus:ring-euro-600/10 transition-all resize-none"
-                      placeholder="Tell us about your requirements..."
+                      placeholder="Describe your requirements (required, min 10 characters)..."
                     />
                   </div>
                   <button
@@ -355,8 +370,7 @@ export default function ProductCatalogue() {
           </div>
         </div>
       )}
-
-      <Footer />
+<Footer />
     </div>
   )
 }

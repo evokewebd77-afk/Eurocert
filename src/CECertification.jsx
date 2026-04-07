@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const directives = [
   {
     title: 'CE Certification for Construction Products',
@@ -347,7 +348,7 @@ export default function CECertification() {
                     </ul>
                   </div>
                   <Link
-                    to="/#contact"
+                    href="/#contact"
                     className="inline-flex items-center gap-2 px-8 py-4 bg-euro-600 text-white heading-font text-[10px] font-bold uppercase tracking-widest rounded-2xl hover:bg-euro-700 transition shadow-xl mt-2"
                   >
                     Get Certified
@@ -455,7 +456,7 @@ export default function CECertification() {
               </p>
               <div className="flex flex-col sm:flex-row gap-5 justify-center">
                 <Link
-                  to="/#contact"
+                  href="/#contact"
                   className="inline-flex items-center justify-center gap-3 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-10 py-5 hover:bg-eurogold-300 transition-all shadow-xl shadow-eurogold-400/20"
                 >
                   Get Started

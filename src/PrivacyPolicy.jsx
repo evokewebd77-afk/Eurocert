@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const sections = [
   { icon: 'fa-database', title: 'Information We Collect', desc: 'We collect personal information such as name, email, phone number, and company details when you contact us, request services, or register for training programs.' },
   { icon: 'fa-cogs', title: 'How We Use Information', desc: 'Your information is used to provide certification and audit services, communicate about our offerings, process inquiries, and improve our services.' },
@@ -108,7 +109,7 @@ export default function PrivacyPolicy() {
           <div className="max-w-2xl mx-auto">
             <h2 className="heading-font text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">Privacy <span className="text-euro-600">Concerns?</span></h2>
             <p className="text-slate-400 text-sm leading-relaxed mb-8 max-w-lg mx-auto">Contact our team for any data privacy questions or to exercise your rights under applicable data protection laws.</p>
-            <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
+            <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
               Contact Us <i className="fas fa-arrow-right text-[9px]"></i>
             </Link>
           </div>

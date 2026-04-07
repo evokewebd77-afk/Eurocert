@@ -1,6 +1,9 @@
+'use client'
+
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { usePosts, addPost, updatePost, deletePost } from '../hooks/usePosts';
 import { useContacts, markAsRead, deleteContact } from '../hooks/useContacts';
 import { useClients, addClient, updateClient, deleteClient as removeClient } from '../hooks/useClients';
@@ -31,7 +34,7 @@ const defaultFormData = {
 
 export default function AdminDashboard() {
   const { currentUser, logout } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
   const { posts } = usePosts();
   const { contacts } = useContacts();
   const { clients } = useClients();
@@ -53,7 +56,7 @@ export default function AdminDashboard() {
 
   async function handleLogout() {
     await logout();
-    navigate('/admin');
+    router.push('/admin');
   }
 
   function showSuccess(msg) {
@@ -209,7 +212,7 @@ export default function AdminDashboard() {
       <nav className="border-b border-white/5 bg-white/2 backdrop-blur-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link to="/">
+            <Link href="/">
               <img
                 src="https://i0.wp.com/www.eurocert.asia/wp-content/uploads/2020/06/cropped-LOGO_EUROCERT_v2-2.png?fit=12691181&ssl=1"
                 alt="Eurocert"
@@ -860,6 +863,23 @@ export default function AdminDashboard() {
                       <i className="fas fa-download text-eurogold-400 text-xs"></i>
                     </div>
                   </a>
+                </div>
+              )}
+
+              {!viewingContact.attachmentUrl && viewingContact.attachmentName && (
+                <div>
+                  <p className="heading-font text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2">Attachment</p>
+                  <div className="flex items-center gap-4 p-4 rounded-xl bg-white/5 border border-white/10">
+                    <div className="w-10 h-10 rounded-lg bg-eurogold-400/10 flex items-center justify-center shrink-0">
+                      <i className="fas fa-paperclip text-eurogold-400"></i>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-white text-sm font-medium truncate">{viewingContact.attachmentName}</p>
+                      <p className="text-white/40 text-xs leading-relaxed">
+                        File is saved to Google Drive; open the <span className="text-white/60">FormData</span> sheet column <span className="text-white/60">attachmentLink</span> for the download URL.
+                      </p>
+                    </div>
+                  </div>
                 </div>
               )}
 

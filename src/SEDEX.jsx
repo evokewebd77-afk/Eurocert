@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const twoPillar = [
   { icon: 'fa-users', title: 'Labour Standards' },
   { icon: 'fa-hard-hat', title: 'Health & Safety' }
@@ -13,12 +14,19 @@ const twoPillarAdditional = [
   { icon: 'fa-cogs', title: 'Management Systems' },
   { icon: 'fa-id-card', title: 'Entitlement to Work' },
   { icon: 'fa-project-diagram', title: 'Subcontracting & Homeworking' },
-  { icon: 'fa-leaf', title: 'Environment (Abridged)' }
+  { icon: 'fa-leaf', title: 'Environment (Basic)' }
 ]
 
 const fourPillarExtra = [
-  { icon: 'fa-tree', title: 'Environment (Extended)', desc: 'Replaces the Environment shortened version with comprehensive environmental assessment.' },
-  { icon: 'fa-handshake', title: 'Business Ethics', desc: 'Assessment of business ethics practices including anti-bribery and corruption measures.' }
+  { icon: 'fa-tree', title: 'Environment (Extended)', desc: 'Comprehensive environmental assessment.' },
+  { icon: 'fa-handshake', title: 'Business Ethics', desc: 'Anti-bribery and corruption controls.' }
+]
+
+const smeta70Enhancements = [
+  { icon: 'fa-users', title: 'Stronger Human Rights Focus', desc: 'Emphasis on modern slavery, worker welfare, and ethical treatment' },
+  { icon: 'fa-link', title: 'Responsible Sourcing', desc: 'Better evaluation of ethical sourcing across supply chains' },
+  { icon: 'fa-clipboard-check', title: 'Improved Audit Quality', desc: 'Enhanced consistency, transparency, and reliability' },
+  { icon: 'fa-file-alt', title: 'Updated Reporting & CAPR', desc: 'More structured reports and corrective action tracking' }
 ]
 
 const auditAreas = [
@@ -26,7 +34,7 @@ const auditAreas = [
   { num: '02', title: 'Health & Safety' },
   { num: '03', title: 'Environment' },
   { num: '04', title: 'Business Ethics' },
-  { num: '05', title: 'Management System' },
+  { num: '05', title: 'Management Systems' },
   { num: '06', title: 'Code Implementation' },
   { num: '07', title: 'Entitlement to Work' },
   { num: '08', title: 'Subcontracting' },
@@ -34,18 +42,18 @@ const auditAreas = [
 ]
 
 const rootCauseTypes = [
-  { icon: 'fa-chalkboard-teacher', title: 'Training', desc: 'Lack of adequate training for workers or management on specific requirements.' },
-  { icon: 'fa-cogs', title: 'Systems', desc: 'A very prominent root cause — placing a system of process and communication can prevent recurrence.' },
-  { icon: 'fa-money-bill-wave', title: 'Costs', desc: 'Financial constraints preventing proper implementation of required standards.' },
-  { icon: 'fa-user-minus', title: 'Lack of Workers', desc: 'Insufficient workforce to meet compliance and operational requirements.' },
-  { icon: 'fa-question-circle', title: 'Other', desc: 'Additional root causes specific to the nature of the non-conformity found.' }
+  { icon: 'fa-chalkboard-teacher', title: 'Training Issues', desc: 'Lack of adequate training for workers or management.' },
+  { icon: 'fa-cogs', title: 'System Gaps', desc: 'Placing a system-based solution can prevent recurrence.' },
+  { icon: 'fa-money-bill-wave', title: 'Cost Constraints', desc: 'Financial constraints preventing proper implementation.' },
+  { icon: 'fa-user-minus', title: 'Workforce Shortage', desc: 'Insufficient workforce to meet compliance requirements.' },
+  { icon: 'fa-question-circle', title: 'Other Operational Issues', desc: 'Additional root causes specific to the non-conformity.' }
 ]
 
 const directoryBenefits = [
-  'Site health check report',
-  'Industry benchmarking and inherent risk score',
-  'Direct links to track and improve performance',
-  'See customer Member Directory profile views'
+  'Global exposure to buyers',
+  'Industry benchmarking',
+  'Risk scoring',
+  'Performance tracking'
 ]
 
 const relatedServices = [
@@ -77,7 +85,7 @@ export default function SEDEX() {
             SEDEX / SMETA — <span className="text-eurogold-400">Ethical Trade Audits</span>
           </h1>
           <p className="text-white/50 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            Sedex Audit — Step by Step. An approved auditing company authorized to conduct Sedex audits with quality reports easily understood by buyers and suppliers.
+            Sedex Audit — Step by Step. An approved auditing company authorized to conduct Sedex audits, delivering high-quality reports that are easily understood by both buyers and suppliers.
           </p>
         </div>
       </section>
@@ -94,13 +102,13 @@ export default function SEDEX() {
                 </h2>
               </div>
               <p className="text-slate-500 text-[15px] leading-relaxed">
-                The full form of Sedex is <strong className="text-slate-700">Supplier Ethical Data Exchange</strong>. It is a platform for sharing ethical data about factories and producers. There is no difference between Sedex and SMETA from a user&apos;s standpoint. Sedex uses Ethical Trade Initiative (ETI) code of conduct as a basis for audits. SEDEX is a non-profit organization that works by the secure online database for the improvement of ethical and responsible business practices.
+                <strong className="text-slate-700">Sedex (Supplier Ethical Data Exchange)</strong> is a global platform that enables businesses to share and manage ethical data related to their supply chains. It is a <strong className="text-slate-700">non-profit organization</strong> that operates through a secure online database, helping organizations improve ethical and responsible business practices.
               </p>
               <p className="text-slate-500 text-[15px] leading-relaxed">
-                The supplier members of Sedex can share and manage information related to Labour Standards. Producer or Supplier members of Sedex are committed for enhancement in their labour standards. The main role of Sedex is continuous improvement in working conditions.
+                Sedex is widely used by suppliers, manufacturers, and brands to share data on labour standards, improve working conditions, and ensure transparency in supply chains. Sedex uses the <strong className="text-slate-700">Ethical Trade Initiative (ETI) Base Code</strong> as the foundation for its audits.
               </p>
-              <p className="text-slate-500 text-[15px] leading-relaxed">
-                Now, more and more brands and buyers are using Sedex audit to reduce and monitor their supply chain risks. Popularity of SMETA audit is increasing not only in international trade but also in national trade. As compliances for business increase day by day and supply chains get more distributed and shorter, risks in the supply chain are passed on to the main business. This is where a SMETA audit comes as an important tool for Buyers and Businesses.
+              <p className="text-slate-500 text-sm leading-relaxed p-4 bg-euro-50/60 rounded-xl border-l-4 border-euro-600 italic">
+                There is no practical difference between Sedex and SMETA from a user&apos;s perspective—Sedex is the platform, while SMETA is the audit methodology.
               </p>
               <div className="p-6 rounded-2xl border border-euro-100 bg-euro-50/40">
                 <div className="flex items-center gap-3 mb-3">
@@ -109,9 +117,12 @@ export default function SEDEX() {
                   </div>
                   <h4 className="heading-font text-[11px] text-euro-600 font-bold uppercase tracking-widest">Important Note</h4>
                 </div>
-                <p className="text-slate-500 text-sm leading-relaxed">
-                  Sedex is <strong className="text-slate-700">not a certification</strong>. SMETA audits result in an audit report and not a certificate. Though it covers sustainability aspects in its audit, you cannot use a Sedex Logo on your product, as it is not a sustainability certification. The Sedex Logo cannot be used by any non-member, nor on products or marketing literature. The only claim a member can make is that they are a member of Sedex using the appropriate logo for their membership type.
-                </p>
+                <ul className="space-y-2 text-slate-500 text-sm leading-relaxed">
+                  <li>• Sedex is <strong className="text-slate-700">NOT a certification</strong></li>
+                  <li>• SMETA audits result in an <strong className="text-slate-700">audit report</strong>, not a certificate</li>
+                  <li>• The <strong className="text-slate-700">Sedex logo cannot be used</strong> on products or marketing materials</li>
+                  <li>• Only registered members can state their Sedex membership status</li>
+                </ul>
               </div>
             </div>
             <div className="lg:col-span-2 relative rounded-2xl overflow-hidden shadow-xl border border-slate-100 h-[320px] md:h-[400px] group">
@@ -122,10 +133,10 @@ export default function SEDEX() {
         </div>
       </section>
 
-      {/* What is SMETA + Difference - Soft BG */}
+      {/* What is SMETA + SMETA 7.0 - Soft BG */}
       <section className="py-14 lg:py-18 bg-[#f8fafc]">
         <div className="container mx-auto px-6">
-          <div className="max-w-5xl mx-auto grid lg:grid-cols-2 gap-8">
+          <div className="max-w-5xl mx-auto space-y-8">
             <div className="p-8 bg-white rounded-2xl border border-slate-100 hover:border-euro-200 hover:shadow-lg transition-all duration-300">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-10 h-10 rounded-xl bg-euro-600 flex items-center justify-center">
@@ -134,21 +145,47 @@ export default function SEDEX() {
                 <h4 className="heading-font text-euro-600 font-bold text-sm uppercase tracking-widest">What is SMETA Audit?</h4>
               </div>
               <p className="text-slate-500 text-sm leading-relaxed mb-3">
-                There is no difference between a Sedex Audit and SMETA audit — they are both the same thing. <strong className="text-slate-700">SMETA (Sedex Members Ethical Trade Audit)</strong> is the audit methodology created by the Sedex members to provide a protocol which is shared with a feel of self-assurance.
+                <strong className="text-slate-700">SMETA (Sedex Members Ethical Trade Audit)</strong> is the audit methodology developed by Sedex members. It provides a standardized approach to evaluate labour conditions, health & safety, environmental practices, and business ethics.
               </p>
               <p className="text-slate-500 text-sm leading-relaxed">
-                SMETA Audit is based on Ethical Trade Initiative Base Code and local laws. It can use other codes based on conventions of ILO (International Labour Organization). It is not a new methodology but a new audit process which compiles good practices in an ethical way. The audit report format of SMETA is easily understandable for all.
+                SMETA is based on the <strong className="text-slate-700">ETI Base Code</strong>, local laws & regulations, and <strong className="text-slate-700">ILO (International Labour Organization) conventions</strong>.
               </p>
             </div>
-            <div className="p-8 bg-white rounded-2xl border border-slate-100 hover:border-euro-200 hover:shadow-lg transition-all duration-300">
+
+            {/* SMETA 7.0 - Latest Version */}
+            <div className="p-8 bg-white rounded-2xl border-2 border-euro-200 hover:shadow-lg transition-all duration-300">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="px-3 py-1 rounded-lg bg-euro-600 text-white heading-font text-xs font-bold">SMETA 7.0</span>
+                <h4 className="heading-font text-euro-600 font-bold text-sm uppercase tracking-widest">SMETA Version Upgrade – What&apos;s New?</h4>
+              </div>
+              <p className="text-slate-500 text-sm leading-relaxed mb-5">
+                <strong className="text-slate-700">SMETA 7.0</strong> is the latest version of the Sedex audit methodology. This update reflects a significant evolution in ethical auditing practices.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {smeta70Enhancements.map((e, i) => (
+                  <div key={i} className="flex items-start gap-3 p-4 bg-euro-50/40 rounded-xl border border-euro-100">
+                    <div className="w-9 h-9 rounded-lg bg-euro-600 flex items-center justify-center shrink-0">
+                      <i className={`fas ${e.icon} text-white text-xs`}></i>
+                    </div>
+                    <div>
+                      <h5 className="heading-font text-[11px] font-bold uppercase tracking-widest text-slate-900 mb-1">{e.title}</h5>
+                      <p className="text-slate-500 text-xs leading-relaxed">{e.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Previous Version: SMETA 6.1 */}
+            <div className="p-8 bg-white rounded-2xl border border-slate-100">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-10 h-10 rounded-xl bg-euro-600 flex items-center justify-center">
                   <i className="fas fa-file-alt text-white text-sm"></i>
                 </div>
-                <h4 className="heading-font text-euro-600 font-bold text-sm uppercase tracking-widest">What is SMETA 6.1?</h4>
+                <h4 className="heading-font text-euro-600 font-bold text-sm uppercase tracking-widest">Previous Version: SMETA 6.1</h4>
               </div>
               <p className="text-slate-500 text-sm leading-relaxed mb-3">
-                Full form of SMETA is <strong className="text-slate-700">Sedex Members Ethical Trade Audit</strong>. It is an audit methodology. The digit &quot;6.1&quot; refers to the version of the three main components of this audit methodology:
+                SMETA 6.1 included three main components:
               </p>
               <ul className="space-y-2">
                 <li className="flex items-center gap-3">
@@ -164,6 +201,9 @@ export default function SEDEX() {
                   <span className="text-slate-500 text-sm">CAPR Format</span>
                 </li>
               </ul>
+              <p className="text-slate-500 text-sm leading-relaxed mt-3">
+                SMETA 7.0 builds on these with improved clarity and stronger compliance checks.
+              </p>
             </div>
           </div>
         </div>
@@ -179,7 +219,7 @@ export default function SEDEX() {
                 What Does a Sedex Auditor <span className="text-euro-600">Check?</span>
               </h2>
               <p className="text-slate-400 text-sm mt-3 max-w-3xl mx-auto leading-relaxed">
-                A SMETA Audit comprises of Two-Pillar and Four-Pillar options based on ETI Base Code
+                SMETA audits are conducted under two options: 2-Pillar and 4-Pillar
               </p>
             </div>
 
@@ -231,7 +271,7 @@ export default function SEDEX() {
               </div>
               <p className="text-slate-500 text-sm leading-relaxed mt-4 p-4 bg-euro-50/40 rounded-xl border border-euro-100">
                 <i className="fas fa-info-circle text-euro-600 mr-2"></i>
-                Though these pillars are a new addition, Eurocert is particularly equipped to add value in these pillars because of our experience with other sustainability initiatives which focus on recycling of material and reuse monitoring of material.
+                Eurocert is particularly equipped to add value in these pillars because of our experience with sustainability initiatives and vendor audits.
               </p>
             </div>
           </div>
@@ -245,7 +285,7 @@ export default function SEDEX() {
             <div className="text-center mb-10">
               <h4 className="heading-font text-[11px] text-euro-600 tracking-[0.5em] uppercase mb-2 font-bold">Audit Scope</h4>
               <h2 className="heading-font text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-                Areas of <span className="text-euro-600">Sedex Audit</span>
+                Audit Scope – <span className="text-euro-600">Areas Covered</span>
               </h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -282,16 +322,20 @@ export default function SEDEX() {
                     <h4 className="heading-font text-[11px] text-euro-600 font-bold uppercase tracking-widest">What Does a SMETA Report Look Like?</h4>
                   </div>
                   <p className="text-slate-500 text-sm leading-relaxed mb-2">
-                    A SMETA audit report format can change from time to time. It is best to check with the Sedex platform for the latest version. A SMETA Audit report has more than 80 pages, but the most important things to look for are:
+                    A SMETA report typically exceeds <strong className="text-slate-700">80 pages</strong>, but key areas include:
                   </p>
                   <ul className="space-y-2">
                     <li className="flex items-start gap-3">
                       <i className="fas fa-check text-euro-600 text-xs mt-1 shrink-0"></i>
-                      <span className="text-slate-500 text-sm"><strong className="text-slate-700">Version Number</strong> — found at the first page of the report</span>
+                      <span className="text-slate-500 text-sm"><strong className="text-slate-700">Version Number</strong></span>
                     </li>
                     <li className="flex items-start gap-3">
                       <i className="fas fa-check text-euro-600 text-xs mt-1 shrink-0"></i>
-                      <span className="text-slate-500 text-sm"><strong className="text-slate-700">Audit Team</strong> — whether they are an APSCA member</span>
+                      <span className="text-slate-500 text-sm"><strong className="text-slate-700">Audit Team</strong> (APSCA membership check)</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <i className="fas fa-check text-euro-600 text-xs mt-1 shrink-0"></i>
+                      <span className="text-slate-500 text-sm"><strong className="text-slate-700">Audit Findings & Non-conformities</strong></span>
                     </li>
                   </ul>
                 </div>
@@ -303,7 +347,7 @@ export default function SEDEX() {
                     <h4 className="heading-font text-[11px] text-euro-600 font-bold uppercase tracking-widest">Report Validity</h4>
                   </div>
                   <p className="text-slate-500 text-sm leading-relaxed">
-                    There is no validity mentioned on the SMETA audit report. It is generally considered to be <strong className="text-slate-700">one year from the date of audit</strong>. It depends more on the buyer if they are accepting an older report.
+                    There is no official validity period, but generally accepted for <strong className="text-slate-700">1 year</strong>, depending on buyer requirements.
                   </p>
                 </div>
               </div>
@@ -316,7 +360,7 @@ export default function SEDEX() {
                     <h4 className="heading-font text-[11px] text-euro-600 font-bold uppercase tracking-widest">Unable to See SMETA Report?</h4>
                   </div>
                   <p className="text-slate-500 text-sm leading-relaxed">
-                    Many producers forget to <strong className="text-slate-700">publish their report</strong> after it has been uploaded by the Sedex Approved Authorized Auditing Company like Eurocert. This is an additional step to be done by each producer. Once you publish it, you will also get links to upload the proof of corrective action.
+                    After audit upload, suppliers must <strong className="text-slate-700">publish the report</strong> on the Sedex platform. Without publishing, buyers cannot access it and CAPR tracking cannot begin.
                   </p>
                 </div>
                 <div className="p-6 bg-[#f8fafc] rounded-2xl border border-slate-100">
@@ -327,7 +371,7 @@ export default function SEDEX() {
                     <h4 className="heading-font text-[11px] text-euro-600 font-bold uppercase tracking-widest">Where to Find SMETA Reports?</h4>
                   </div>
                   <p className="text-slate-500 text-sm leading-relaxed">
-                    A buyer should always look for SMETA CAPR and SMETA Audit reports on the <strong className="text-slate-700">Sedex platform</strong>. It is not a good practice to ask for separate CAPR reports or SMETA Audit reports in PDF format as there is a possibility of getting manipulated reports.
+                    Buyers should always access reports directly via the <strong className="text-slate-700">Sedex platform</strong>. Avoid using shared PDFs, as they may be altered.
                   </p>
                 </div>
               </div>
@@ -349,7 +393,7 @@ export default function SEDEX() {
                   Root Cause & <span className="text-eurogold-400">Corrective Action</span>
                 </h3>
                 <p className="text-white/40 text-sm mt-3 max-w-3xl mx-auto leading-relaxed">
-                  Every SMETA audit will probably result in non-conformities. These non-conformities will have root causes. SMETA CAPR report identifies the following main types of root causes:
+                  Every audit identifies non-conformities, which require root cause analysis. A strong focus should be on system-based solutions to prevent recurrence.
                 </p>
               </div>
               <div className="grid lg:grid-cols-[1fr,420px] gap-8">
@@ -367,10 +411,10 @@ export default function SEDEX() {
                   </div>
                   <div className="p-6 rounded-2xl border border-white/5 bg-white/2">
                     <p className="text-white/50 text-sm leading-relaxed mb-3">
-                      It is very common to identify more than one root cause for any non-conformity. A <strong className="text-white/70">&quot;system&quot; root cause</strong> is a very prominent root cause that may or may not be identified by the auditor. As a factory management, you should always try to find out if the recurrence of this type of non-conformity can be avoided by placing a system.
+                      Common root causes include training issues, system gaps, cost constraints, workforce shortage, and other operational issues.
                     </p>
                     <p className="text-white/50 text-sm leading-relaxed">
-                      A system is a combination of process and communication of the result of process. For example, a &quot;monitoring process&quot; and the result of this monitoring process should be communicated in a simple and direct way. A &quot;system&quot; root cause will force the management to come up with a system for monitoring — for example, monitoring of status of escape routes on a daily basis. The next important step is to communicate this monitoring effort and report it in a way that is visible to all stakeholders.
+                      A strong focus should be on <strong className="text-white/70">system-based solutions</strong> to prevent recurrence. A system combines process and communication—placing robust monitoring and reporting can help avoid future non-conformities.
                     </p>
                   </div>
                 </div>
@@ -405,10 +449,7 @@ export default function SEDEX() {
                 <h4 className="heading-font text-euro-600 font-bold text-sm uppercase tracking-widest">SMETA Audit Checklist</h4>
               </div>
               <p className="text-slate-500 text-sm leading-relaxed mb-3">
-                The easiest and most straightforward way to make your own SMETA audit checklist is to start with your <strong className="text-slate-700">SAQ (Self Assessment Questionnaire)</strong>, which is available to all manufacturers when they register and pay their annual membership fee.
-              </p>
-              <p className="text-slate-500 text-sm leading-relaxed">
-                Add to this the legal requirements of your local area regarding environment, health and safety, and labour law. This gives you an initial format for SMETA audit checklist. Please note this is just a small checklist which you have to further develop.
+                The best way to prepare: start with <strong className="text-slate-700">SAQ (Self-Assessment Questionnaire)</strong>, add <strong className="text-slate-700">local legal requirements</strong>, and customize the checklist based on your operations.
               </p>
             </div>
             <div className="p-8 bg-white rounded-2xl border border-slate-100 hover:border-euro-200 hover:shadow-lg transition-all duration-300">
@@ -418,11 +459,8 @@ export default function SEDEX() {
                 </div>
                 <h4 className="heading-font text-euro-600 font-bold text-sm uppercase tracking-widest">Sedex Advance Platform</h4>
               </div>
-              <p className="text-slate-500 text-sm leading-relaxed mb-3">
-                <strong className="text-slate-700">Sedex Advance</strong> is the name of the software platform developed by Sedex. This is used by its members to share their ethical data in the form of Sedex audit reports and Sedex CAPR.
-              </p>
               <p className="text-slate-500 text-sm leading-relaxed">
-                It has many features and is continuously updated with more features for its users. Members can register, manage their profiles, share audit reports, and track corrective actions all within the platform.
+                <strong className="text-slate-700">Sedex Advance</strong> is the official platform used to manage profiles, upload audit reports, track corrective actions, and share compliance data.
               </p>
             </div>
           </div>
@@ -436,7 +474,7 @@ export default function SEDEX() {
               <h4 className="heading-font text-euro-600 font-bold text-sm uppercase tracking-widest">Sedex Member Directory</h4>
             </div>
             <p className="text-slate-500 text-sm leading-relaxed mb-4">
-              Sedex Member Directory is a feature available to Supplier members at an additional cost of GBP 150 per year on top of Sedex membership fees. It gives more exposure to your company and site in the international market where buyers are looking for a sustainable supply chain.
+              Available at an additional cost, the Sedex Member Directory offers:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {directoryBenefits.map((b, i) => (
@@ -460,7 +498,7 @@ export default function SEDEX() {
               </div>
               <h4 className="heading-font text-[11px] font-bold uppercase tracking-widest text-slate-900 mb-3">How to Become a Sedex Auditor?</h4>
               <p className="text-slate-500 text-sm leading-relaxed">
-                You need to be an <strong className="text-slate-700">APSCA member</strong> to become a Sedex auditor. You have to be associated with an APSCA member firm. To become a CSCA, you have to complete three Exams of APSCA.
+                To become an auditor: must be a member of <strong className="text-slate-700">APSCA (Association of Professional Social Compliance Auditors)</strong>, work with an approved audit firm, and pass required certification exams.
               </p>
             </div>
             <div className="p-6 bg-[#f8fafc] rounded-2xl border border-slate-100">
@@ -469,7 +507,7 @@ export default function SEDEX() {
               </div>
               <h4 className="heading-font text-[11px] font-bold uppercase tracking-widest text-slate-900 mb-3">Membership Renewal</h4>
               <p className="text-slate-500 text-sm leading-relaxed">
-                The Sedex membership fee is paid annually. You can log in and get your Sedex membership renewed by paying online through the Sedex Advance platform.
+                Sedex membership is <strong className="text-slate-700">annual</strong> and renewed through the Sedex Advance platform.
               </p>
             </div>
             <div className="p-6 bg-[#f8fafc] rounded-2xl border border-slate-100">
@@ -478,7 +516,7 @@ export default function SEDEX() {
               </div>
               <h4 className="heading-font text-[11px] font-bold uppercase tracking-widest text-slate-900 mb-3">New Factory Steps</h4>
               <p className="text-slate-500 text-sm leading-relaxed">
-                Register as a Supplier Member on Sedex Advance platform, complete your SAQ, pay your annual membership fee, and prepare for your audit by reviewing ETI Base Code and local legal requirements.
+                1. Register on Sedex platform → 2. Complete SAQ → 3. Pay membership fee → 4. Prepare for audit → 5. Review ETI Code & legal requirements
               </p>
             </div>
           </div>
@@ -507,10 +545,7 @@ export default function SEDEX() {
                     <h4 className="heading-font text-white font-bold text-sm uppercase tracking-widest">Dedicated Expertise</h4>
                   </div>
                   <p className="text-white/50 text-sm leading-relaxed mb-3">
-                    Eurocert&apos;s dedicated team of social audit professionals is a preferred choice for managing not just Sedex 2-Pillar audit but also 4-Pillar audits. We are equipped to conduct surveys of suppliers and use anonymous surveys for identifying issues that could potentially become problems for brands and online retailers alike.
-                  </p>
-                  <p className="text-white/50 text-sm leading-relaxed">
-                    Eurocert has a dedicated back office that reviews the Sedex reports for readability, consistency, and quality issues.
+                    Experienced social audit professionals with expertise in both <strong className="text-white/70">2-Pillar & 4-Pillar audits</strong>. Anonymous worker surveys for deeper insights.
                   </p>
                 </div>
                 <div className="p-8 rounded-2xl border border-white/5 bg-white/2">
@@ -521,16 +556,13 @@ export default function SEDEX() {
                     <h4 className="heading-font text-white font-bold text-sm uppercase tracking-widest">Supply Chain Excellence</h4>
                   </div>
                   <p className="text-white/50 text-sm leading-relaxed mb-3">
-                    The experience and expertise of Eurocert in analyzing sustainable initiatives for the supply chain and also executing these initiatives makes Eurocert a preferred choice for conducting social audits, vendor audits, as well as SMETA audits across the supply chain.
-                  </p>
-                  <p className="text-white/50 text-sm leading-relaxed">
-                    Our dedicated and professional programming team is also available to design dashboards and customize dashboards for clients.
+                    Strong background in sustainability initiatives. Expertise in vendor & social audits. Custom dashboards and reporting solutions.
                   </p>
                 </div>
               </div>
               <div className="p-5 mt-8 rounded-xl border border-eurogold-400/20 bg-eurogold-400/5 text-center">
                 <p className="text-white/60 text-sm leading-relaxed">
-                  <span className="text-eurogold-400 font-bold">We are an Approved Auditing Company authorized to conduct Sedex Audits.</span> Eurocert (group companies) provides quality Sedex Audit reports which are easy to understand by buyers and suppliers.
+                  We are an <span className="text-eurogold-400 font-bold">approved auditing company</span> authorized to conduct Sedex audits, providing <strong className="text-white/70">clear, reliable, and high-quality reports</strong>.
                 </p>
               </div>
               <div className="grid grid-cols-3 gap-4 mt-6">
@@ -561,7 +593,7 @@ export default function SEDEX() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {relatedServices.map((s, i) => (
-              <Link key={i} to={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
+              <Link key={i} href={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${s.image}')` }} />
                 <div className="absolute inset-0 bg-linear-to-t from-[#030a16]/80 via-[#030a16]/20 to-transparent"></div>
                 <div className="absolute bottom-5 left-5 right-5 z-20">
@@ -582,10 +614,10 @@ export default function SEDEX() {
           <div className="container mx-auto px-6 text-center">
             <div className="max-w-2xl mx-auto p-10 sm:p-12 rounded-2xl border border-white/5 bg-white/2">
               <h4 className="heading-font text-[11px] text-eurogold-400 tracking-[0.5em] uppercase mb-3 font-bold">Get Started</h4>
-              <h2 className="heading-font text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">Start Your SMETA Audit</h2>
-              <p className="text-white/45 mb-6 max-w-lg mx-auto text-sm leading-relaxed">Our approved Sedex auditors are ready to guide your organization through SMETA 2-Pillar or 4-Pillar audits with quality reports.</p>
+              <h2 className="heading-font text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">Start Your SMETA Audit Today</h2>
+              <p className="text-white/45 mb-6 max-w-lg mx-auto text-sm leading-relaxed">Our approved Sedex auditors are ready to guide your organization through SMETA 2-Pillar or 4-Pillar audits.</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
                   Get Started <i className="fas fa-arrow-right text-[9px]"></i>
                 </Link>
                 <a href="tel:+919316012883" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/15 rounded-full px-8 py-3.5 hover:bg-white/5 transition-all">

@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const keyPrinciples = [
   { icon: 'fa-globe', title: 'High Feed Safety', desc: 'Ensuring a high level of feed safety worldwide across all supply chain stages.' },
   { icon: 'fa-building', title: 'Company Responsibility', desc: 'Recognizing that primary responsibility lies with the certified company.' },
@@ -354,16 +355,16 @@ export default function GMPCertification() {
                 We ensure a smooth, transparent, and efficient certification process so your organization can achieve and maintain GMP+ compliance with confidence.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
-                <Link to="/#contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
+                <Link href="/#contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
                   Contact Us <i className="fas fa-arrow-right text-[9px]"></i>
                 </Link>
-                <Link to="/food-certification" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/20 rounded-full px-8 py-3.5 hover:bg-white/5 transition-all">
+                <Link href="/food-certification" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/20 rounded-full px-8 py-3.5 hover:bg-white/5 transition-all">
                   Food & Agri Services
                 </Link>
               </div>
               <div className="flex items-center justify-center gap-3 text-white/40 text-[10px] heading-font tracking-widest uppercase">
                 <i className="fas fa-map-marker-alt text-eurogold-400"></i>
-                <span>Eurocert Inspection Services, Panchkula, Haryana</span>
+                <span>Eurocert Inspection Services, Panchkula, Haryana, India</span>
               </div>
               <a href="tel:+917009007527" className="inline-flex items-center gap-2 text-eurogold-400 heading-font text-sm font-bold mt-3 hover:text-eurogold-300 transition-colors">
                 <i className="fas fa-phone text-xs"></i> +91 7009007527

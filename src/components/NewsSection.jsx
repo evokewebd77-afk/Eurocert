@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+'use client'
+
+import Link from 'next/link'
 import { usePosts } from '../hooks/usePosts';
 
 function formatDate(dateStr) {
@@ -37,7 +39,7 @@ export default function NewsSection() {
           {posts.map((post, i) => (
             <Link
               key={i}
-              to={post.href}
+              href={post.href}
               className="group block bg-white rounded-3xl border border-slate-100 overflow-hidden hover:border-euro-200 hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] transition-all duration-500"
             >
               {/* Image */}

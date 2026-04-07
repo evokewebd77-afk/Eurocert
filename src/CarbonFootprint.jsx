@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const services = [
   { icon: 'fa-globe-europe', title: 'Comprehensive GHG Inventory', description: 'Complete assessment of all direct and indirect greenhouse gas emissions across your organization\'s operations, facilities, and value chain activities.' },
   { icon: 'fa-chart-bar', title: 'Scope 1, 2 & 3 Emissions', description: 'Detailed analysis of direct emissions (Scope 1), indirect emissions from purchased energy (Scope 2), and other indirect emissions from your entire value chain (Scope 3).' },
@@ -189,7 +190,7 @@ export default function CarbonFootprint() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {relatedCertifications.map((s, i) => (
-              <Link key={i} to={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
+              <Link key={i} href={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${s.image}')` }} />
                 <div className="absolute inset-0 bg-linear-to-t from-[#030a16]/80 via-[#030a16]/20 to-transparent"></div>
                 <div className="absolute bottom-5 left-5 right-5 z-20">
@@ -213,7 +214,7 @@ export default function CarbonFootprint() {
               <h2 className="heading-font text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">Start Your Carbon Footprint Assessment</h2>
               <p className="text-white/45 mb-6 max-w-lg mx-auto text-sm leading-relaxed">Our environmental experts are ready to help you measure, manage, and reduce your organization's carbon footprint.</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
                   Get Started <i className="fas fa-arrow-right text-[9px]"></i>
                 </Link>
                 <a href="tel:+917009007527" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/15 rounded-full px-8 py-3.5 hover:bg-white/5 transition-all">

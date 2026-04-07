@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const certifications = [
   {
     tag: 'Food Safety Matrix // 01',
@@ -202,17 +203,17 @@ const certifications = [
   },
   {
     tag: 'Food Safety Standard // 14',
-    title: 'BRC',
+    title: 'BRCGS',
     subtitle: 'Certification',
-    description: 'BRC (British Retail Consortium) Global Standard for Food Safety is a GFSI-recognized standard for food safety management. We provide BRC certification services to help manufacturers meet global food safety requirements.',
+    description: 'BRCGS (Brand Reputation through Compliance Global Standards) Global Standard for Food Safety is a GFSI-recognized standard for food safety management. We provide BRCGS certification services to help manufacturers meet global food safety requirements.',
     image: '/F14.png',
     items: [
-      'BRC food safety certification',
+      'BRCGS food safety certification',
       'Comprehensive audit services',
       'Gap analysis and preparation',
       'Ongoing compliance support'
     ],
-    cta: 'Learn More BRC',
+    cta: 'Learn More BRCGS',
     link: '/food-certification/brc'
   },
   {
@@ -435,7 +436,7 @@ export default function FoodCertification() {
                     </ul>
                   </div>
                   <Link
-                    to={cert.link}
+                    href={cert.link}
                     className="inline-flex items-center gap-2 px-8 py-4 bg-euro-600 text-white heading-font text-[10px] font-bold uppercase tracking-widest rounded-2xl hover:bg-euro-700 transition shadow-xl mt-2"
                   >
                     {cert.cta}
@@ -467,7 +468,7 @@ export default function FoodCertification() {
               </p>
               <div className="flex flex-col sm:flex-row gap-5 justify-center">
                 <Link
-                  to="/#contact"
+                  href="/#contact"
                   className="inline-flex items-center justify-center gap-3 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-10 py-5 hover:bg-eurogold-300 transition-all shadow-xl shadow-eurogold-400/20"
                 >
                   Get Started

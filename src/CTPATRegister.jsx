@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
@@ -193,7 +195,7 @@ export default function CTPATRegister() {
                 <div className="text-center pt-3">
                   <p className="text-slate-400 text-sm">
                     Already have an account?{' '}
-                    <Link to="/ctpat-login" className="text-euro-600 font-semibold hover:text-euro-700 transition">
+                    <Link href="/ctpat-login" className="text-euro-600 font-semibold hover:text-euro-700 transition">
                       Sign In
                     </Link>
                   </p>

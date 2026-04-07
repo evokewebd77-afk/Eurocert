@@ -1,8 +1,11 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './TopBar'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import MeetOurExperts from './MeetOurExperts'
 
 export default function FoodPageTemplate({ data }) {
   useEffect(() => { window.scrollTo(0, 0) }, [])
@@ -35,7 +38,7 @@ export default function FoodPageTemplate({ data }) {
       {/* Intro - Light */}
       <section className="py-14 lg:py-18 bg-white">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-5 gap-10 items-start">
+          <div className={`grid lg:grid-cols-5 gap-10 ${data.introImageFull ? 'items-stretch' : 'items-start'}`}>
             <div className="lg:col-span-3 space-y-6">
               <div>
                 <h4 className="heading-font text-[11px] text-euro-600 tracking-[0.5em] uppercase mb-2 font-bold">Standard Overview</h4>
@@ -57,13 +60,23 @@ export default function FoodPageTemplate({ data }) {
                 <p className="text-slate-500 text-sm leading-relaxed">{data.whatIsDescription}</p>
               </div>
             </div>
-            <div className="lg:col-span-2 relative rounded-2xl overflow-hidden shadow-xl border border-slate-100 h-[320px] md:h-[400px] group">
-              <img src={data.introImage || data.heroImage} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt={data.heroTitle} />
+            <div className={`lg:col-span-2 relative rounded-2xl overflow-hidden shadow-xl border border-slate-100 flex ${data.introImageFull ? 'min-h-[400px] lg:min-h-0' : 'h-[320px] md:h-[400px]'} group`}>
+              <img src={data.introImage || data.heroImage} className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${data.introImageFull ? 'object-contain' : 'object-cover'}`} alt={data.heroTitle} />
               <div className="absolute inset-0 bg-linear-to-t from-slate-900/20 via-transparent to-transparent"></div>
             </div>
           </div>
         </div>
       </section>
+
+      {data.afterIntroImage && (
+        <section className="py-8 lg:py-12 bg-[#f8fafc]">
+          <div className="container mx-auto px-6">
+            <div className="max-w-5xl mx-auto rounded-2xl overflow-hidden shadow-lg border border-slate-100">
+              <img src={data.afterIntroImage} alt={data.heroTitle} className="w-full h-auto object-contain" />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Services Grid - Soft BG */}
       <section className="py-14 lg:py-18 bg-[#f8fafc]">
@@ -172,6 +185,12 @@ export default function FoodPageTemplate({ data }) {
         </div>
       </section>
 
+      <div className="bg-[#f8fafc] py-10 lg:py-12">
+        <div className="container mx-auto px-6">
+          <MeetOurExperts variant="embedded" />
+        </div>
+      </div>
+
       {/* Related Services - Soft BG */}
       <section className="py-14 lg:py-18 bg-[#f8fafc]">
         <div className="container mx-auto px-6">
@@ -181,7 +200,7 @@ export default function FoodPageTemplate({ data }) {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {data.relatedServices.map((s, i) => (
-              <Link key={i} to={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
+              <Link key={i} href={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${s.image}')` }} />
                 <div className="absolute inset-0 bg-linear-to-t from-[#030a16]/80 via-[#030a16]/20 to-transparent"></div>
                 <div className="absolute bottom-5 left-5 right-5 z-20">
@@ -209,7 +228,7 @@ export default function FoodPageTemplate({ data }) {
                 {data.ctaDescription || `Our food safety experts are ready to guide your organization through ${data.heroTitle} certification with comprehensive support.`}
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
                   Get Started <i className="fas fa-arrow-right text-[9px]"></i>
                 </Link>
                 <a href="tel:+917009007527" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/15 rounded-full px-8 py-3.5 hover:bg-white/5 transition-all">

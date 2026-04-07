@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
@@ -146,7 +148,7 @@ export default function CertifiedClients() {
               </div>
               <h3 className="heading-font text-lg font-bold text-slate-900 mb-2">Client Directory</h3>
               <p className="text-slate-400 text-sm max-w-lg mx-auto mb-6">For a detailed list of our certified clients or to verify a certification, please contact our team directly.</p>
-              <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
+              <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
                 Request Client List <i className="fas fa-arrow-right text-[9px]"></i>
               </Link>
             </div>

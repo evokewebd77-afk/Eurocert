@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from '../components/TopBar'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
-
 const relatedPosts = [
   { title: 'SA 8000 Certification', date: 'February 8, 2017', href: '/post/sa-8000-certification', image: '/r5.png' },
   { title: 'C-TPAT - The NEW Minimum Security Criteria from CBP for Manufacturers and Exports', date: 'July 15, 2023', href: '/post/ctpat-minimum-security-criteria', image: '/r2.png' },
@@ -212,7 +213,7 @@ export default function SLCPCertification() {
               <h3 className="heading-font text-xl font-bold text-white mb-6">Related Posts</h3>
               <div className="grid sm:grid-cols-3 gap-5">
                 {relatedPosts.map((post, i) => (
-                  <Link key={i} to={post.href} className="rounded-xl border border-white/5 bg-white/2 hover:border-eurogold-400/20 transition-all duration-300 group block overflow-hidden">
+                  <Link key={i} href={post.href} className="rounded-xl border border-white/5 bg-white/2 hover:border-eurogold-400/20 transition-all duration-300 group block overflow-hidden">
                     <div className="h-32 overflow-hidden">
                       <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                     </div>
@@ -226,11 +227,11 @@ export default function SLCPCertification() {
 
               {/* Post Navigation */}
               <div className="mt-10 pt-8 border-t border-white/5 flex items-center justify-between">
-                <Link to="/post/ctpat-minimum-security-criteria" className="flex items-center gap-2 text-white/40 hover:text-eurogold-400 transition-colors group">
+                <Link href="/post/ctpat-minimum-security-criteria" className="flex items-center gap-2 text-white/40 hover:text-eurogold-400 transition-colors group">
                   <i className="fas fa-arrow-left text-xs group-hover:-translate-x-1 transition-transform"></i>
                   <span className="heading-font text-[10px] font-bold uppercase tracking-wider">Previous Post</span>
                 </Link>
-                <Link to="/" className="flex items-center gap-2 text-white/40 hover:text-eurogold-400 transition-colors group">
+                <Link href="/" className="flex items-center gap-2 text-white/40 hover:text-eurogold-400 transition-colors group">
                   <span className="heading-font text-[10px] font-bold uppercase tracking-wider">Next Post</span>
                   <i className="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
                 </Link>

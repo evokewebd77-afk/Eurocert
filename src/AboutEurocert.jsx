@@ -1,8 +1,11 @@
+'use client'
+
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import MeetOurExperts from './components/MeetOurExperts'
 
 const services = [
   {
@@ -38,15 +41,6 @@ const strengths = [
   'Custom guidance & support throughout the certification lifecycle.',
   'Professional and experienced audit teams trained internationally.',
   'Fast, reliable processes and responsive customer service.',
-]
-
-const locations = [
-  { name: 'India', desc: 'Headquarters — Panchkula', x: 67.5, y: 48, isHQ: true },
-  { name: 'Greece', desc: 'Parent — Eurocert SA (est. 1998)', x: 52.5, y: 38 },
-  { name: 'Italy', desc: 'Western Europe Operations', x: 49.5, y: 36 },
-  { name: 'Bulgaria', desc: 'Eastern Europe Operations', x: 53.5, y: 35 },
-  { name: 'China', desc: 'Asia-Pacific Operations', x: 77, y: 40 },
-  { name: 'Bangladesh', desc: 'South Asia Operations', x: 72, y: 46 },
 ]
 
 export default function AboutEurocert() {
@@ -186,124 +180,7 @@ export default function AboutEurocert() {
         </div>
       </section>
 
-      {/* Global Presence — Light Theme with Map */}
-      <section className="py-14 lg:py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h4 className="heading-font text-[11px] text-euro-600 tracking-[0.5em] uppercase mb-3 font-bold">Worldwide Operations</h4>
-            <h2 className="heading-font text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-              Global <span className="text-euro-600">Presence</span>
-            </h2>
-            <p className="text-slate-400 text-sm mt-3 max-w-xl mx-auto">While based in India, Eurocert operates internationally through the Eurocert Group, supporting clients across industries worldwide.</p>
-          </div>
-
-          {/* Map */}
-          <div className="relative bg-[#f8fafc] rounded-3xl border border-slate-100 shadow-sm overflow-hidden p-4 md:p-8">
-            <svg viewBox="0 0 100 60" className="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-              {/* World Map Simplified Continents */}
-              <defs>
-                <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#e2e8f0" />
-                  <stop offset="100%" stopColor="#cbd5e1" />
-                </linearGradient>
-                <filter id="glow">
-                  <feGaussianBlur stdDeviation="0.4" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-
-              {/* North America */}
-              <path d="M5,12 Q8,8 15,10 Q18,9 20,12 Q22,10 24,13 Q23,16 22,20 Q20,24 18,26 Q16,28 14,27 Q12,30 10,28 Q8,26 7,22 Q5,18 5,15 Z" fill="url(#landGrad)" opacity="0.6" />
-              {/* South America */}
-              <path d="M18,32 Q20,30 22,32 Q24,34 25,38 Q24,42 23,46 Q22,50 20,52 Q18,50 17,46 Q16,42 16,38 Q17,35 18,32 Z" fill="url(#landGrad)" opacity="0.6" />
-              {/* Europe */}
-              <path d="M44,12 Q46,10 48,11 Q50,10 52,12 Q54,11 56,13 Q55,16 54,18 Q52,20 50,22 Q48,24 46,22 Q44,20 43,18 Q42,15 44,12 Z" fill="url(#landGrad)" opacity="0.7" />
-              {/* Africa */}
-              <path d="M46,26 Q48,24 50,25 Q53,24 55,27 Q56,30 57,34 Q56,38 55,42 Q53,46 51,48 Q49,46 48,42 Q46,38 45,34 Q44,30 46,26 Z" fill="url(#landGrad)" opacity="0.6" />
-              {/* Asia */}
-              <path d="M56,10 Q60,8 65,10 Q70,9 75,12 Q80,10 84,14 Q86,18 85,22 Q83,26 80,28 Q76,30 72,32 Q68,34 65,32 Q62,34 60,30 Q58,26 56,22 Q55,18 56,14 Z" fill="url(#landGrad)" opacity="0.7" />
-              {/* India subcontinent detail */}
-              <path d="M64,32 Q66,30 68,31 Q70,30 72,33 Q71,36 70,40 Q69,44 67,46 Q65,44 64,40 Q63,36 64,32 Z" fill="url(#landGrad)" opacity="0.7" />
-              {/* Southeast Asia / Indonesia */}
-              <path d="M76,34 Q78,33 80,35 Q82,34 84,36 Q86,38 85,40 Q82,42 80,40 Q78,38 76,36 Z" fill="url(#landGrad)" opacity="0.5" />
-              {/* Australia */}
-              <path d="M80,44 Q83,42 86,44 Q88,46 89,48 Q88,50 86,52 Q84,52 82,50 Q80,48 80,44 Z" fill="url(#landGrad)" opacity="0.5" />
-
-              {/* Connection lines from HQ (India) to all locations */}
-              {locations.filter(l => !l.isHQ).map((loc, i) => (
-                <line
-                  key={`line-${i}`}
-                  x1={locations[0].x} y1={locations[0].y}
-                  x2={loc.x} y2={loc.y}
-                  stroke="#3b82f6"
-                  strokeWidth="0.15"
-                  strokeDasharray="0.6 0.4"
-                  opacity="0.5"
-                />
-              ))}
-
-              {/* Animated pulses along connection lines */}
-              {locations.filter(l => !l.isHQ).map((loc, i) => (
-                <circle key={`pulse-${i}`} r="0.3" fill="#3b82f6" opacity="0.6">
-                  <animateMotion
-                    dur={`${3 + i * 0.5}s`}
-                    repeatCount="indefinite"
-                    path={`M${locations[0].x},${locations[0].y} L${loc.x},${loc.y}`}
-                  />
-                </circle>
-              ))}
-
-              {/* Location dots */}
-              {locations.map((loc, i) => (
-                <g key={`loc-${i}`}>
-                  {/* Outer pulse ring for HQ */}
-                  {loc.isHQ && (
-                    <circle cx={loc.x} cy={loc.y} r="1.8" fill="none" stroke="#3b82f6" strokeWidth="0.15" opacity="0.4">
-                      <animate attributeName="r" from="1" to="2.5" dur="2s" repeatCount="indefinite" />
-                      <animate attributeName="opacity" from="0.6" to="0" dur="2s" repeatCount="indefinite" />
-                    </circle>
-                  )}
-                  {/* Dot glow */}
-                  <circle cx={loc.x} cy={loc.y} r={loc.isHQ ? '1' : '0.7'} fill={loc.isHQ ? '#3b82f6' : '#d4a843'} filter="url(#glow)" opacity="0.3" />
-                  {/* Main dot */}
-                  <circle cx={loc.x} cy={loc.y} r={loc.isHQ ? '0.7' : '0.5'} fill={loc.isHQ ? '#3b82f6' : '#d4a843'} />
-                  {/* Inner white dot */}
-                  <circle cx={loc.x} cy={loc.y} r={loc.isHQ ? '0.25' : '0.18'} fill="white" />
-                </g>
-              ))}
-            </svg>
-
-            {/* Location Labels — positioned over the map */}
-            <div className="absolute inset-0 pointer-events-none">
-              {/* We'll use the grid below for labels */}
-            </div>
-          </div>
-
-          {/* Location cards below map */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mt-8">
-            {locations.map((loc, i) => (
-              <div key={i} className={`rounded-2xl border p-4 text-center transition-all duration-300 group hover:shadow-lg ${
-                loc.isHQ
-                  ? 'bg-euro-600 border-euro-600 shadow-md'
-                  : 'bg-white border-slate-100 hover:border-eurogold-400/40'
-              }`}>
-                <div className={`w-3 h-3 rounded-full mx-auto mb-2.5 ${
-                  loc.isHQ ? 'bg-white shadow-[0_0_8px_rgba(255,255,255,0.5)]' : 'bg-eurogold-400 shadow-[0_0_8px_rgba(212,168,67,0.3)]'
-                }`}></div>
-                <h4 className={`heading-font text-sm font-bold uppercase tracking-wider mb-1 ${
-                  loc.isHQ ? 'text-white' : 'text-slate-800'
-                }`}>{loc.name}</h4>
-                <p className={`text-[11px] leading-relaxed ${
-                  loc.isHQ ? 'text-white/70' : 'text-slate-400'
-                }`}>{loc.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MeetOurExperts variant="light" />
 
       {/* Contact & Headquarters */}
       <section className="py-14 lg:py-18 bg-[#030a16] relative overflow-hidden">
@@ -332,7 +209,7 @@ export default function AboutEurocert() {
                 </a>
               </div>
             </div>
-            <Link to="/contact" className="inline-flex items-center gap-3 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-eurogold-400 border border-eurogold-400/30 rounded-full px-8 py-4 hover:bg-eurogold-400/10 transition-all group mt-8">
+            <Link href="/contact" className="inline-flex items-center gap-3 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-eurogold-400 border border-eurogold-400/30 rounded-full px-8 py-4 hover:bg-eurogold-400/10 transition-all group mt-8">
               Contact Us <i className="fas fa-arrow-right text-[10px] transition-transform group-hover:translate-x-1"></i>
             </Link>
           </div>

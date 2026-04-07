@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const certifications = [
   {
     tag: 'Quality Matrix // 01',
@@ -33,7 +34,16 @@ const certifications = [
     items: ['OH&S system implementation', 'ISO 45001 certification', 'Workplace safety assessment', 'Risk management support'],
   },
   {
-    tag: 'Data Integrity // 04',
+    tag: 'AI Governance // 04',
+    title: 'ISO 42001',
+    subtitle: 'AI Management System',
+    description: 'The world\'s first international standard for managing Artificial Intelligence responsibly. Helps organizations ensure ethical, secure, and transparent use of AI systems.',
+    image: '/yy.png',
+    href: '/management-system/iso-42001',
+    items: ['AIMS implementation', 'AI governance framework', 'Risk assessment', 'Ethical AI compliance'],
+  },
+  {
+    tag: 'Data Integrity // 05',
     title: 'ISO 27001',
     subtitle: 'Information Security',
     description: 'Manage the security of assets such as financial information, intellectual property, employee details, or data entrusted by third parties.',
@@ -42,7 +52,7 @@ const certifications = [
     items: ['ISMS implementation', 'ISO 27001 certification', 'Security risk assessment', 'Data protection compliance'],
   },
   {
-    tag: 'Energy Matrix // 05',
+    tag: 'Energy Matrix // 06',
     title: 'ISO 50001',
     subtitle: 'Energy Management',
     description: 'Framework for organizations to develop a policy for more efficient energy use, fix targets, and use technical data for decisions.',
@@ -51,7 +61,7 @@ const certifications = [
     items: ['System implementation', 'Target setting & objectives', 'Efficiency assessment', 'Measured results'],
   },
   {
-    tag: 'Fusion Quality // 06',
+    tag: 'Fusion Quality // 07',
     title: 'ISO 3834',
     subtitle: 'Fusion Welding Quality',
     description: 'Quality requirements for fusion welding of metallic materials, ensuring the technical integrity of industrial products and welding operations.',
@@ -60,7 +70,7 @@ const certifications = [
     items: ['Welding management system', 'Certification', 'Process assessment', 'Welded product QA'],
   },
   {
-    tag: 'Private Security // 07',
+    tag: 'Private Security // 08',
     title: 'ISO 18788',
     subtitle: 'Security Operations',
     description: 'Specifies requirements for a security operations management system for private security, ensuring responsible and professional conduct.',
@@ -69,7 +79,7 @@ const certifications = [
     items: ['Security operations management', 'ISO 18788 certification', 'Security risk management', 'Operational excellence'],
   },
   {
-    tag: 'GMP Infrastructure // 08',
+    tag: 'GMP Infrastructure // 09',
     title: 'ISO 22716',
     subtitle: 'Cosmetics GMP',
     description: 'Guidelines for the production, control, storage, and shipment of cosmetic products ensuring quality and safety throughout the supply chain.',
@@ -78,7 +88,7 @@ const certifications = [
     items: ['Cosmetic GMP implementation', 'ISO 22716 certification', 'Product quality assurance', 'Regulatory compliance'],
   },
   {
-    tag: 'Resilience Matrix // 09',
+    tag: 'Resilience Matrix // 10',
     title: 'ISO 22301',
     subtitle: 'Business Continuity',
     description: 'Implementing and maintaining protocols to prepare for, respond to, and recover from disruptive organizational incidents.',
@@ -87,7 +97,7 @@ const certifications = [
     items: ['Continuity management system', 'ISO 22301 certification', 'Disaster recovery planning', 'Resilience enhancement'],
   },
   {
-    tag: 'Asset Hub // 10',
+    tag: 'Asset Hub // 11',
     title: 'ISO 55001',
     subtitle: 'Asset Management',
     description: 'Manage technical assets effectively across lifecycles to achieve organizational objectives and value optimization.',
@@ -96,7 +106,7 @@ const certifications = [
     items: ['Asset management implementation', 'ISO 55001 certification', 'Asset lifecycle management', 'Value optimization'],
   },
   {
-    tag: 'Traffic Intelligence // 11',
+    tag: 'Traffic Intelligence // 12',
     title: 'ISO 39001',
     subtitle: 'Road Traffic Safety',
     description: 'Reducing deaths and serious injuries related to road traffic crashes through performance improvement and risk reduction strategies.',
@@ -105,7 +115,7 @@ const certifications = [
     items: ['Road traffic safety management', 'ISO 39001 certification', 'Safety performance improvement', 'Risk reduction strategies'],
   },
   {
-    tag: 'IT Service Hub // 12',
+    tag: 'IT Service Hub // 13',
     title: 'ISO 20000',
     subtitle: 'IT Service Management',
     description: 'The international standard for IT service management. It helps organizations establish, implement, and maintain IT service management systems.',
@@ -114,7 +124,7 @@ const certifications = [
     items: ['IT service management system', 'ISO 20000 certification', 'Service delivery optimization', 'ITIL alignment'],
   },
   {
-    tag: 'Cloud Protocol // 13',
+    tag: 'Cloud Protocol // 14',
     title: 'ISO 27017',
     subtitle: 'Cloud Security',
     description: 'Providing guidelines for information security controls applicable to the provision and use of cloud services.',
@@ -348,7 +358,7 @@ export default function ManagementSystems() {
                     </ul>
                   </div>
                   <Link
-                    to={cert.href}
+                    href={cert.href}
                     className="inline-flex items-center gap-2 px-8 py-4 bg-euro-600 text-white heading-font text-[10px] font-bold uppercase tracking-widest rounded-2xl hover:bg-euro-700 transition shadow-xl mt-2"
                   >
                     Learn More
@@ -380,7 +390,7 @@ export default function ManagementSystems() {
               </p>
               <div className="flex flex-col sm:flex-row gap-5 justify-center">
                 <Link
-                  to="/#contact"
+                  href="/#contact"
                   className="inline-flex items-center justify-center gap-3 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-10 py-5 hover:bg-eurogold-300 transition-all shadow-xl shadow-eurogold-400/20"
                 >
                   Get Started

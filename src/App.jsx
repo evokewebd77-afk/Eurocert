@@ -1,3 +1,7 @@
+/**
+ * Route manifest only — used by scripts/generate-next-app-routes.mjs.
+ * The live app uses Next.js App Router (src/app). Do not import this file in the app.
+ */
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import TopBar from './components/TopBar';
 import Navbar from './components/Navbar';
@@ -103,30 +107,30 @@ import ProtectedRoute from './admin/ProtectedRoute';
 import DynamicPost from './admin/DynamicPost';
 
 // Food & Agri individual certification pages
-import IFS from '../pages/IFS';
-import Globalgap from '../pages/Globalgap';
-import GlobalgapCOC from '../pages/GlobalgapCOC';
-import GlobalgapGrasp from '../pages/GlobalgapGrasp';
-import GlobalgapSpring from '../pages/GlobalgapSpring';
-import HACCP from '../pages/HACCP';
-import FSSC22000 from '../pages/FSSC22000';
-import FoSTaC from '../pages/FoSTaC';
-import EUOrganic from '../pages/EUOrganic';
-import AHDLLGrow from '../pages/AHDLLGrow';
-import TescoNaturesChoice from '../pages/TescoNaturesChoice';
-import NonGMOAnimalFeed from '../pages/NonGMOAnimalFeed';
-import NonGMOProducts from '../pages/NonGMOProducts';
-import GHPFood from '../pages/GHP';
-import ISO22000Food from '../pages/ISO22000';
-import ISO22000ProcessCertificate from '../pages/ISO22000ProcessCertificate';
-import ISO22000SuspensionPolicy from '../pages/ISO22000SuspensionPolicy';
-import ISO22000CertificationMarks from '../pages/ISO22000CertificationMarks';
-import ISO22000Complaints from '../pages/ISO22000Complaints';
-import ISO22000Appeals from '../pages/ISO22000Appeals';
-import AlbertHeijn from '../pages/AlbertHeijn';
-import BollinoBlue from '../pages/BollinoBlue';
-import BRC from '../pages/BRC';
-import BiodiversityAddOn from '../pages/BiodiversityAddOn';
+import IFS from './certification-pages/IFS';
+import Globalgap from './certification-pages/Globalgap';
+import GlobalgapCOC from './certification-pages/GlobalgapCOC';
+import GlobalgapGrasp from './certification-pages/GlobalgapGrasp';
+import GlobalgapSpring from './certification-pages/GlobalgapSpring';
+import HACCP from './certification-pages/HACCP';
+import FSSC22000 from './certification-pages/FSSC22000';
+import FoSTaC from './certification-pages/FoSTaC';
+import EUOrganic from './certification-pages/EUOrganic';
+import AHDLLGrow from './certification-pages/AHDLLGrow';
+import TescoNaturesChoice from './certification-pages/TescoNaturesChoice';
+import NonGMOAnimalFeed from './certification-pages/NonGMOAnimalFeed';
+import NonGMOProducts from './certification-pages/NonGMOProducts';
+import GHPFood from './certification-pages/GHP';
+import ISO22000Food from './certification-pages/ISO22000';
+import ISO22000ProcessCertificate from './certification-pages/ISO22000ProcessCertificate';
+import ISO22000SuspensionPolicy from './certification-pages/ISO22000SuspensionPolicy';
+import ISO22000CertificationMarks from './certification-pages/ISO22000CertificationMarks';
+import ISO22000Complaints from './certification-pages/ISO22000Complaints';
+import ISO22000Appeals from './certification-pages/ISO22000Appeals';
+import AlbertHeijn from './certification-pages/AlbertHeijn';
+import BollinoBlue from './certification-pages/BollinoBlue';
+import BRC from './certification-pages/BRC';
+import BiodiversityAddOn from './certification-pages/BiodiversityAddOn';
 
 function HomePage() {
   return (

@@ -1,5 +1,7 @@
+'use client'
+
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link'
 
 const LOGO_URL =
   'https://i0.wp.com/www.eurocert.asia/wp-content/uploads/2020/06/cropped-LOGO_EUROCERT_v2-2.png?fit=12691181&ssl=1';
@@ -42,7 +44,7 @@ const foodSubItems = [
     { label: 'Handling Appeals', href: '/food-certification/iso-22000/appeals' },
   ]},
   { label: 'FoSTaC', href: '/food-certification/fostac' },
-  { label: 'BRC', href: '/food-certification/brc' },
+  { label: 'BRCGS', href: '/food-certification/brc' },
   { label: 'EU Organic', href: '/food-certification/eu-organic' },
   { label: 'Albert Heijn', href: '/food-certification/albert-heijn' },
   { label: 'Non-GMO Products', href: '/food-certification/non-gmo-products' },
@@ -85,6 +87,7 @@ const managementSubItems = [
   { label: 'ISO 14001 Environment', href: '/management-system/iso-14001' },
   { label: 'ISO 45001 Health & Safety', href: '/management-system/iso-45001' },
   { label: 'ISO 27001 Information Security', href: '/management-system/iso-27001' },
+  { label: 'ISO 42001 AI Management', href: '/management-system/iso-42001' },
   { label: 'ISO 50001 Energy', href: '/management-system/iso-50001' },
   { label: 'ISO 3834 Welding', href: '/management-system/iso-3834' },
   { label: 'ISO 18788 Security Ops', href: '/management-system/iso-18788' },
@@ -142,7 +145,7 @@ const mobileLinks = [
 function NavLink({ href, className, children, onClick }) {
   if (href.startsWith('/')) {
     return (
-      <Link to={href} className={className} onClick={onClick}>
+      <Link href={href} className={className} onClick={onClick}>
         {children}
       </Link>
     );
@@ -362,7 +365,7 @@ export default function Navbar() {
           {/* Center Logo */}
           <div className="shrink-0 flex justify-center items-center h-full px-6">
             <div className="logo-wrapper">
-              <Link to="/">
+              <Link href="/">
                 <img src={LOGO_URL} alt="EUROCERT Official Logo" className="logo-img" />
               </Link>
             </div>
@@ -389,8 +392,8 @@ export default function Navbar() {
       {/* Mobile Menu */}
       {menuOpen && (
         <div className="mobile-menu">
-          <div className="flex justify-between items-center mb-16">
-            <Link to="/" onClick={toggleMenu}>
+          <div className="flex justify-between items-center mb-12">
+            <Link href="/" onClick={toggleMenu}>
               <img
                 src={LOGO_URL}
                 alt="EUROCERT Logo"

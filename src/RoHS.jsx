@@ -1,47 +1,10 @@
-import { Link } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+'use client'
+
+import Link from 'next/link'
+import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
-const recentPosts = [
-  {
-    title: 'RoHS 3 Directive Updates for 2026',
-    date: '09 Feb 2026',
-    tag: 'Directive',
-    link: '/rohs',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=200'
-  },
-  {
-    title: 'Restricted Substances List Expanded',
-    date: '01 Feb 2026',
-    tag: 'Substances',
-    link: '/rohs',
-    image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=200'
-  },
-  {
-    title: 'REACH & RoHS: Combined Compliance',
-    date: '22 Jan 2026',
-    tag: 'Compliance',
-    link: '/reach',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&q=80&w=200'
-  },
-  {
-    title: 'Testing Labs for RoHS Certification',
-    date: '14 Jan 2026',
-    tag: 'Testing',
-    link: '/rohs',
-    image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=200'
-  },
-  {
-    title: 'Supply Chain Compliance for EEE',
-    date: '06 Jan 2026',
-    tag: 'Supply Chain',
-    link: '/rohs',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=200'
-  }
-]
-
 const restrictedSubstances = [
   { symbol: 'Pb', name: 'Lead', color: 'bg-red-500/10 text-red-400 border-red-400/20' },
   { symbol: 'Hg', name: 'Mercury', color: 'bg-amber-500/10 text-amber-400 border-amber-400/20' },
@@ -88,8 +51,6 @@ const CheckIcon = () => (
 )
 
 export default function RoHS() {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -98,40 +59,6 @@ export default function RoHS() {
     <div>
       <TopBar />
       <Navbar />
-
-      {/* ── Recent Posts Sidebar ── */}
-      <aside className={`fixed top-1/2 -translate-y-1/2 z-50 transition-all duration-500 ease-in-out hidden xl:block ${sidebarOpen ? 'right-0' : '-right-[280px]'}`}>
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="absolute -left-9 top-1/2 -translate-y-1/2 w-9 h-20 bg-euro-600 hover:bg-euro-700 text-white rounded-l-xl flex items-center justify-center transition-colors shadow-lg">
-          <i className={`fas fa-chevron-${sidebarOpen ? 'right' : 'left'} text-[10px]`}></i>
-        </button>
-        <div className="w-[280px] max-h-[80vh] bg-white/95 backdrop-blur-xl border border-slate-200 border-r-0 rounded-l-2xl shadow-2xl overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-slate-100 bg-euro-600">
-            <div className="flex items-center gap-2">
-              <i className="fas fa-newspaper text-eurogold-400 text-xs"></i>
-              <h3 className="heading-font text-[11px] text-white font-bold uppercase tracking-[0.2em]">Recent Posts</h3>
-            </div>
-          </div>
-          <div className="overflow-y-auto flex-1 divide-y divide-slate-100">
-            {recentPosts.map((post, i) => (
-              <Link key={i} to={post.link} className="flex gap-3 px-4 py-3 hover:bg-euro-50/60 transition-colors group">
-                <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-slate-100">
-                  <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <span className="text-[8px] font-bold uppercase tracking-[0.15em] text-euro-500 heading-font">{post.tag}</span>
-                  <h4 className="text-[11px] font-semibold text-slate-800 leading-tight mt-0.5 line-clamp-2 group-hover:text-euro-600 transition-colors">{post.title}</h4>
-                  <span className="text-[9px] text-slate-400 mt-1 block">{post.date}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="px-4 py-3 border-t border-slate-100 bg-slate-50">
-            <Link to="/" className="flex items-center justify-center gap-2 heading-font text-[9px] font-bold uppercase tracking-[0.2em] text-euro-600 hover:text-euro-800 transition-colors">
-              View All Posts <i className="fas fa-arrow-right text-[8px]"></i>
-            </Link>
-          </div>
-        </div>
-      </aside>
 
       {/* ── Hero ── */}
       <section className="relative min-h-[55vh] flex items-center justify-center overflow-hidden bg-[#030a16]">
@@ -154,7 +81,7 @@ export default function RoHS() {
             The process of demonstrating that a product or material meets the Restriction of Hazardous Substances Directive, prohibiting certain hazardous substances in electrical and electronic equipment.
           </p>
           <div className="mt-8">
-            <Link to="/#contact" className="inline-flex items-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+            <Link href="/#contact" className="inline-flex items-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
               Click For Free Consultation <i className="fas fa-arrow-right text-[9px]"></i>
             </Link>
           </div>
@@ -377,7 +304,7 @@ export default function RoHS() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {relatedServices.map((service, index) => (
-              <Link key={index} to={service.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
+              <Link key={index} href={service.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${service.image}')` }} />
                 <div className="absolute inset-0 bg-linear-to-t from-[#030a16]/80 via-[#030a16]/20 to-transparent"></div>
                 <div className="absolute bottom-5 left-5 right-5 z-20">
@@ -404,11 +331,11 @@ export default function RoHS() {
               </p>
               <div className="flex items-center justify-center gap-2 text-white/25 text-[10px] heading-font tracking-widest uppercase mb-6">
                 <i className="fas fa-map-marker-alt text-eurogold-400/60"></i>
-                <span>Eurocert Inspection Services, Panchkula, Haryana</span>
+                <span>Eurocert Inspection Services, Panchkula, Haryana, India</span>
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/#contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+                <Link href="/#contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
                   Get Started <i className="fas fa-arrow-right text-[9px]"></i>
                 </Link>
                 <a href="tel:+917009007527" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/15 rounded-full px-8 py-3.5 hover:bg-white/5 transition-all">

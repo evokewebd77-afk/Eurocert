@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const riskAssessmentSteps = [
   { num: '01', title: 'Map Cargo/Data Flow', desc: 'Map cargo/data flow and control, identify business partners (directly or indirectly contracted) and how cargo moves throughout the supply chain including modes of transportation (air, sea, rail, or truck) and nodes (country of origin, transit points).' },
   { num: '02', title: 'Conduct Threat Assessment', desc: 'Focus on Terrorism, Contraband Smuggling, Human Smuggling, Agricultural and Public Safety Threats, Organized Crime, and conditions in a country/region which may foster such threats, and rank those threats.' },
@@ -312,11 +313,11 @@ export default function CTPAT() {
                   Access our secure exchange platform to manage C-TPAT audit reports, share ISO 28000 compliance data, and connect buyers with certified manufacturers.
                 </p>
                 <div className="flex flex-wrap gap-3">
-                  <Link to="/ctpat-login" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-euro-600 text-white text-xs font-bold uppercase tracking-widest hover:bg-euro-700 transition-all duration-300 shadow-md">
+                  <Link href="/ctpat-login" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-euro-600 text-white text-xs font-bold uppercase tracking-widest hover:bg-euro-700 transition-all duration-300 shadow-md">
                     Login to Platform
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                   </Link>
-                  <Link to="/ctpat-register" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-euro-200 text-euro-600 text-xs font-bold uppercase tracking-widest hover:bg-euro-50 transition-all duration-300">
+                  <Link href="/ctpat-register" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-euro-200 text-euro-600 text-xs font-bold uppercase tracking-widest hover:bg-euro-50 transition-all duration-300">
                     Register Now
                   </Link>
                 </div>
@@ -364,7 +365,7 @@ export default function CTPAT() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {relatedServices.map((s, i) => (
-              <Link key={i} to={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
+              <Link key={i} href={s.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${s.image}')` }} />
                 <div className="absolute inset-0 bg-linear-to-t from-[#030a16]/80 via-[#030a16]/20 to-transparent"></div>
                 <div className="absolute bottom-5 left-5 right-5 z-20">
@@ -388,7 +389,7 @@ export default function CTPAT() {
               <h2 className="heading-font text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">Start Your C-TPAT Journey</h2>
               <p className="text-white/45 mb-6 max-w-lg mx-auto text-sm leading-relaxed">Our supply chain security experts are ready to guide your organization through C-TPAT validation and compliance with all global and regional requirements.</p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
                   Get Started <i className="fas fa-arrow-right text-[9px]"></i>
                 </Link>
                 <a href="tel:+917009007527" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/15 rounded-full px-8 py-3.5 hover:bg-white/5 transition-all">

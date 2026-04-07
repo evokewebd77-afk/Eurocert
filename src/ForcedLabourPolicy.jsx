@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 export default function ForcedLabourPolicy() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
 
@@ -27,7 +28,7 @@ export default function ForcedLabourPolicy() {
             Forced Labour <span className="text-eurogold-400">Policy</span>
           </h1>
           <div className="flex items-center justify-center gap-2 text-white/40 text-sm heading-font mt-4">
-            <Link to="/" className="hover:text-eurogold-400 transition-colors">Home</Link>
+            <Link href="/" className="hover:text-eurogold-400 transition-colors">Home</Link>
             <span>/</span>
             <span className="text-white/70">Forced Labour Policy</span>
           </div>
@@ -194,7 +195,7 @@ export default function ForcedLabourPolicy() {
             <p className="text-slate-400 text-sm leading-relaxed mb-8 max-w-lg mx-auto">
               If you have concerns or want to report a forced labour issue, please contact us immediately.
             </p>
-            <Link to="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
+            <Link href="/contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white bg-euro-600 rounded-full px-8 py-3.5 hover:bg-euro-700 transition-all shadow-lg">
               Chat With Us <i className="fas fa-comments text-[9px]"></i>
             </Link>
           </div>

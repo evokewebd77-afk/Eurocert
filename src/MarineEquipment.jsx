@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
 const CheckIcon = () => (
   <svg className="w-5 h-5 text-eurogold-400 drop-shadow-[0_0_5px_rgba(212,168,67,0.5)] shrink-0" fill="currentColor" viewBox="0 0 20 20">
     <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 111.414-1.414L9 10.586l3.293-3.293a1 1 0 111.414 1.414z"/>
@@ -176,7 +177,7 @@ export default function MarineEquipment() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {relatedServices.map((service, index) => (
-              <Link key={index} to={service.link} data-reveal="reveal-up" data-reveal-delay={String(index * 150)} className="group relative h-[380px] rounded-3xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-lg hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] transition-all duration-500">
+              <Link key={index} href={service.link} data-reveal="reveal-up" data-reveal-delay={String(index * 150)} className="group relative h-[380px] rounded-3xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-lg hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] transition-all duration-500">
                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${service.image}')` }} />
                 <div className="absolute inset-0 bg-linear-to-t from-[#030a16]/80 via-[#030a16]/30 to-transparent"></div>
                 <div className="absolute bottom-8 left-6 right-6 z-20">
@@ -201,11 +202,11 @@ export default function MarineEquipment() {
               <p className="text-white/50 mb-8 max-w-xl mx-auto leading-relaxed">Our marine equipment experts are ready to guide your organization through MED compliance and Wheel Mark certification.</p>
               <div className="flex items-center justify-center gap-3 text-white/30 text-xs heading-font tracking-widest uppercase mb-8">
                 <i className="fas fa-map-marker-alt text-eurogold-400/60"></i>
-                <span>Bureau headquarters &mdash; Eurocert Inspection Services, Panchkula, Haryana</span>
+                <span>Bureau headquarters &mdash; Eurocert Inspection Services, Panchkula, Haryana, India</span>
                 <span className="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
               </div>
               <div className="flex flex-col sm:flex-row gap-5 justify-center">
-                <Link to="/#contact" className="inline-flex items-center justify-center gap-3 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-10 py-5 hover:bg-eurogold-300 transition-all shadow-xl shadow-eurogold-400/20">
+                <Link href="/#contact" className="inline-flex items-center justify-center gap-3 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-10 py-5 hover:bg-eurogold-300 transition-all shadow-xl shadow-eurogold-400/20">
                   Get Started <i className="fas fa-arrow-right text-[10px]"></i>
                 </Link>
                 <a href="tel:+917009007527" className="inline-flex items-center justify-center gap-3 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/20 rounded-full px-10 py-5 hover:bg-white/5 transition-all">

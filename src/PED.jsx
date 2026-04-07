@@ -1,47 +1,10 @@
-import { Link } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+'use client'
+
+import Link from 'next/link'
+import { useEffect } from 'react'
 import TopBar from './components/TopBar'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-
-const recentPosts = [
-  {
-    title: 'PED 2014/68/EU: Updated Conformity Modules',
-    date: '06 Feb 2026',
-    tag: 'PED Update',
-    link: '/ped',
-    image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80&w=200'
-  },
-  {
-    title: 'TPED Pi Marking Requirements 2026',
-    date: '28 Jan 2026',
-    tag: 'TPED',
-    link: '/pi-mark',
-    image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&q=80&w=200'
-  },
-  {
-    title: 'Simple Pressure Vessels: SPVD Guide',
-    date: '20 Jan 2026',
-    tag: 'SPVD',
-    link: '/ped',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&q=80&w=200'
-  },
-  {
-    title: 'ADR Compliance for Dangerous Goods',
-    date: '12 Jan 2026',
-    tag: 'Transport',
-    link: '/ped',
-    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=200'
-  },
-  {
-    title: 'Welding Certification for Pressure Equipment',
-    date: '05 Jan 2026',
-    tag: 'Welding',
-    link: '/ped',
-    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=200'
-  }
-]
-
 const additionalServices = [
   'European Union Full Service Notified Body',
   'Quality System Auditing & Assessment',
@@ -63,8 +26,6 @@ const CheckIcon = () => (
 )
 
 export default function PED() {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
@@ -73,40 +34,6 @@ export default function PED() {
     <div>
       <TopBar />
       <Navbar />
-
-      {/* ── Recent Posts Sidebar — Desktop only ── */}
-      <aside className={`fixed top-1/2 -translate-y-1/2 z-50 transition-all duration-500 ease-in-out hidden xl:block ${sidebarOpen ? 'right-0' : '-right-[280px]'}`}>
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="absolute -left-9 top-1/2 -translate-y-1/2 w-9 h-20 bg-euro-600 hover:bg-euro-700 text-white rounded-l-xl flex items-center justify-center transition-colors shadow-lg" title={sidebarOpen ? 'Hide recent posts' : 'Show recent posts'}>
-          <i className={`fas fa-chevron-${sidebarOpen ? 'right' : 'left'} text-[10px]`}></i>
-        </button>
-        <div className="w-[280px] max-h-[80vh] bg-white/95 backdrop-blur-xl border border-slate-200 border-r-0 rounded-l-2xl shadow-2xl overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-slate-100 bg-euro-600">
-            <div className="flex items-center gap-2">
-              <i className="fas fa-newspaper text-eurogold-400 text-xs"></i>
-              <h3 className="heading-font text-[11px] text-white font-bold uppercase tracking-[0.2em]">Recent Posts</h3>
-            </div>
-          </div>
-          <div className="overflow-y-auto flex-1 divide-y divide-slate-100">
-            {recentPosts.map((post, i) => (
-              <Link key={i} to={post.link} className="flex gap-3 px-4 py-3 hover:bg-euro-50/60 transition-colors group">
-                <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 border border-slate-100">
-                  <img src={post.image} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <span className="text-[8px] font-bold uppercase tracking-[0.15em] text-euro-500 heading-font">{post.tag}</span>
-                  <h4 className="text-[11px] font-semibold text-slate-800 leading-tight mt-0.5 line-clamp-2 group-hover:text-euro-600 transition-colors">{post.title}</h4>
-                  <span className="text-[9px] text-slate-400 mt-1 block">{post.date}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="px-4 py-3 border-t border-slate-100 bg-slate-50">
-            <Link to="/" className="flex items-center justify-center gap-2 heading-font text-[9px] font-bold uppercase tracking-[0.2em] text-euro-600 hover:text-euro-800 transition-colors">
-              View All Posts <i className="fas fa-arrow-right text-[8px]"></i>
-            </Link>
-          </div>
-        </div>
-      </aside>
 
       {/* ── Hero ── */}
       <section className="relative min-h-[55vh] flex items-center justify-center overflow-hidden bg-[#030a16]">
@@ -126,7 +53,7 @@ export default function PED() {
             Pressure equipment means vessels, piping, safety accessories and pressure accessories, including elements attached to pressurized parts such as flanges, nozzles, couplings, supports, lifting lugs.
           </p>
           <div className="mt-8">
-            <Link to="/#contact" className="inline-flex items-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+            <Link href="/contact" className="inline-flex items-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
               Click For Free Consultation <i className="fas fa-arrow-right text-[9px]"></i>
             </Link>
           </div>
@@ -190,8 +117,7 @@ export default function PED() {
               </h2>
             </div>
 
-            <div className="grid lg:grid-cols-5 gap-8 items-start mb-10">
-              <div className="lg:col-span-3 space-y-5">
+            <div className="space-y-6 text-left">
                 <p className="text-slate-500 text-[15px] leading-relaxed">
                   Compliance to the Pressure Equipment Directive (PED) is mandatory as a legal requirement for all manufacturers of pressure equipment who wish to export to the EU. The PED certification is based on compliance to Essential Safety Requirements (ESRs) as determined by the PED directive 2014/68/EU.
                 </p>
@@ -234,11 +160,6 @@ export default function PED() {
                   </p>
                 </div>
               </div>
-              <div className="lg:col-span-2 relative rounded-2xl overflow-hidden shadow-xl border border-slate-100 h-[320px] md:h-[420px] group">
-                <img src="/2.webp" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="PED Certification Documentation" />
-                <div className="absolute inset-0 bg-linear-to-t from-slate-900/20 via-transparent to-transparent"></div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -338,7 +259,52 @@ export default function PED() {
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl border border-eurogold-100 bg-eurogold-50/20 flex items-start gap-4">
+            {/* PED Certification Routes table – fully visible, no clipping */}
+            <div className="mt-10 w-full overflow-visible">
+              <h3 className="heading-font text-xl md:text-2xl font-bold text-euro-600 tracking-tight mb-6">
+                PED Certification Routes
+              </h3>
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <table className="w-full min-w-[520px] border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-slate-200 bg-slate-50/80">
+                      <th className="py-4 px-5 heading-font font-bold text-slate-800 uppercase tracking-wider text-sm">Category I</th>
+                      <th className="py-4 px-5 heading-font font-bold text-slate-800 uppercase tracking-wider text-sm">Category II</th>
+                      <th className="py-4 px-5 heading-font font-bold text-slate-800 uppercase tracking-wider text-sm">Category III</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-600 text-sm">
+                    <tr className="border-b border-slate-100 bg-euro-50/30">
+                      <td className="py-3.5 px-5">Module A</td>
+                      <td className="py-3.5 px-5">Module A2</td>
+                      <td className="py-3.5 px-5">Module B (D) + F</td>
+                    </tr>
+                    <tr className="border-b border-slate-100">
+                      <td className="py-3.5 px-5"></td>
+                      <td className="py-3.5 px-5">Module D1</td>
+                      <td className="py-3.5 px-5">Module B (P) + C2</td>
+                    </tr>
+                    <tr className="border-b border-slate-100 bg-euro-50/30">
+                      <td className="py-3.5 px-5"></td>
+                      <td className="py-3.5 px-5">Module E1</td>
+                      <td className="py-3.5 px-5">Module B (D) + D</td>
+                    </tr>
+                    <tr className="border-b border-slate-100">
+                      <td className="py-3.5 px-5"></td>
+                      <td className="py-3.5 px-5"></td>
+                      <td className="py-3.5 px-5">Module B (P) + E</td>
+                    </tr>
+                    <tr className="bg-euro-50/30">
+                      <td className="py-3.5 px-5"></td>
+                      <td className="py-3.5 px-5"></td>
+                      <td className="py-3.5 px-5">Module H</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-2xl border border-eurogold-100 bg-eurogold-50/20 flex items-start gap-4 mt-10">
               <div className="w-10 h-10 rounded-xl bg-eurogold-400 flex items-center justify-center shrink-0">
                 <i className="fas fa-handshake text-white text-sm"></i>
               </div>
@@ -410,7 +376,7 @@ export default function PED() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl mx-auto">
             {relatedServices.map((service, index) => (
-              <Link key={index} to={service.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
+              <Link key={index} href={service.link} className="group relative h-[280px] rounded-2xl overflow-hidden border border-slate-200 hover:border-euro-300 shadow-md hover:shadow-xl transition-all duration-500">
                 <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url('${service.image}')` }} />
                 <div className="absolute inset-0 bg-linear-to-t from-[#030a16]/80 via-[#030a16]/20 to-transparent"></div>
                 <div className="absolute bottom-5 left-5 right-5 z-20">
@@ -437,11 +403,11 @@ export default function PED() {
               </p>
               <div className="flex items-center justify-center gap-2 text-white/25 text-[10px] heading-font tracking-widest uppercase mb-6">
                 <i className="fas fa-map-marker-alt text-eurogold-400/60"></i>
-                <span>Eurocert Inspection Services, Panchkula, Haryana</span>
+                <span>Eurocert Inspection Services, Panchkula, Haryana, India</span>
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
               </div>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Link to="/#contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
+                <Link href="/#contact" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-[#030a16] bg-eurogold-400 rounded-full px-8 py-3.5 hover:bg-eurogold-300 transition-all shadow-lg shadow-eurogold-400/20">
                   Get Started <i className="fas fa-arrow-right text-[9px]"></i>
                 </Link>
                 <a href="tel:+917009007527" className="inline-flex items-center justify-center gap-2 heading-font text-[11px] font-bold uppercase tracking-[0.2em] text-white border border-white/15 rounded-full px-8 py-3.5 hover:bg-white/5 transition-all">
